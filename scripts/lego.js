@@ -274,8 +274,6 @@ function displayApiSets(sets) {
             addButton.disabled = true;
 
             try {
-                throw new Error("Testing error notification");
-
                 const themeName = await getThemeName(set.setNumber);
 
                 const selectedSet = {
