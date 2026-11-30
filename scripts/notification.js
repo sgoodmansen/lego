@@ -55,13 +55,16 @@ export function showToast(message, type = "success") {
         }, 100);
     }
 
-    // Begin fading out the notification.
-    fadeTimer = setTimeout(function() {
+    // Automatically dismiss success notifications
+    if (type != "error") {
+        // Begin fading out the notification.
+        fadeTimer = setTimeout(function() {
         toast.classList.add("fade-out");
-    }, 4700);
+        }, 4700);
 
-    // Remove the notification after five seconds.
-    removalTimer = setTimeout(function() {
+        // Remove the notification after five seconds.
+        removalTimer = setTimeout(function() {
         toast.remove();
-    }, 5000);
+        }, 5000);
+    }  
 }
