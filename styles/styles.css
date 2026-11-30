@@ -787,6 +787,12 @@ footer {
   border-left: 5px solid #dc3545;
 }
 
+.toast-message {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .toast-dismiss {
   background: transparent;
   border: none;
@@ -928,13 +934,13 @@ footer {
   #add-set-form .form-actions {
     grid-column: 1 / -1;
   }
-}
 
-.toast {
+  .toast {
   bottom: 1.5rem;
   right: 1.5rem;
   left: auto;
   max-width: 350px;
+  }
 }
 
 /* DESKTOP */

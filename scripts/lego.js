@@ -1,12 +1,12 @@
 import { addToCollection, findSetInCollection } from "./collectionStorage.js";
 import { showToast } from "./notification.js";
 
-let legoContainer = document.querySelector('#lego-sets');
+const legoContainer = document.querySelector('#lego-sets');
 const paginationContainer = document.querySelector("#pagination");
 
 let currentController = null;
 let currentPage = 1;
-let currentSearchTerm = "castle"
+let currentSearchTerm = ""
 
 const loadingStatus = document.querySelector("#loading-status");
 
@@ -274,7 +274,7 @@ function displayApiSets(sets) {
             addButton.disabled = true;
 
             try {
-                // throw new Error("Testing error notification");
+
                 const themeName = await getThemeName(set.setNumber);
 
                 const selectedSet = {
@@ -381,5 +381,3 @@ function displayPagination(totalResults, focusButton = null) {
     console.log("Current page: ", currentPage);
     console.log("Total pages: ", totalPages);
 }
-
-// loadLegoSets("castle");
