@@ -55,16 +55,33 @@ export function showToast(message, type = "success") {
         }, 100);
     }
 
-    // Automatically dismiss success notifications
-    if (type != "error") {
-        // Begin fading out the notification.
-        fadeTimer = setTimeout(function() {
-        toast.classList.add("fade-out");
-        }, 4700);
+    // Schedule Automatic dismissal
+    function scheduleDismissal() {
+        if (type != "error") {
+            // Begin fading out the notification.
+            fadeTimer = setTimeout(function() {
+            toast.classList.add("fade-out");
+            }, 4700);
 
-        // Remove the notification after five seconds.
-        removalTimer = setTimeout(function() {
-        toast.remove();
-        }, 5000);
-    }  
+            // Remove the notification after five seconds.
+            removalTimer = setTimeout(function() {
+            toast.remove();
+            }, 5000);
+        } 
+    }
+    
+    // Pause automatic dismissal while the toast has focus
+    toast.addEventListener("focusin", function() {
+        clearTimeout(fadeTimer);
+        clearTimeout(removalTimer);
+
+        toast.classList.remove("fade-out");
+    });
+
+    // Restart automatic dismissal when focus leaves
+    toast.addEventListener("focusout", function(event) {
+        if (!toast.contains(event.relatedTarget)) {
+            scheduleDismissal();
+        }
+    });
 }
