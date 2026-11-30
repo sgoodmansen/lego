@@ -16,9 +16,31 @@ export function showToast(message, type = "success") {
     const toast = document.createElement("div");
 
     toast.classList.add("toast", `toast-${type}`);
-    toast.textContent = message;
+
+    // Create the notification message
+    const toastMessage = document.createElement("span");
+    toastMessage.classList.add("toast-message");
+    toastMessage.textContent = message;
+
+    // Create the dismiss button
+    const dismissButton = document.createElement("button");
+    dismissButton.type = "button";
+    dismissButton.classList.add("toast-dismiss");
+    dismissButton.textContent = "x";
+    dismissButton.setAttribute("aria-label", "Dismiss notification");
+
+    // Handle manual dismissal
+    dismissButton.addEventListener("click", function(){
+        clearTimeout(fadeTimer);
+        clearTimeout(removalTimer);
+        toast.remove();
+    });
+
+    toast.appendChild(toastMessage);
+    toast.appendChild(dismissButton);
 
     document.body.appendChild(toast);
+
 
     // Announce the notification to screen reader users
     const liveRegion = document.getElementById(
