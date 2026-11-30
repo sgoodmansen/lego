@@ -1,4 +1,5 @@
 import { addToCollection, findSetInCollection } from "./collectionStorage.js";
+import { showToast } from "./notification.js";
 
 let legoContainer = document.querySelector('#lego-sets');
 const paginationContainer = document.querySelector("#pagination");
@@ -293,6 +294,8 @@ function displayApiSets(sets) {
                     if (!collectionStatus.isConnected) {
                         cardInfo.insertBefore(collectionStatus, addButton);
                     }
+
+                    showToast(`${set.name} successfully added to My Collection.`);
                 }
 
             } catch (error) {
