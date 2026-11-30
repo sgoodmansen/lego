@@ -29,7 +29,7 @@ export function showToast(message, type = "success", triggerElement = null) {
     const dismissButton = document.createElement("button");
     dismissButton.type = "button";
     dismissButton.classList.add("toast-dismiss");
-    dismissButton.textContent = "*";
+    dismissButton.textContent = "\u00D7";
     dismissButton.setAttribute("aria-label", "Dismiss notification");
 
     // Handle manual dismissal
