@@ -3,7 +3,10 @@ let fadeTimer;
 let removalTimer;
 
 // Display a notification to the user.
-export function showToast(message, type = "success") {
+export function showToast(message, type = "success", triggerElement = null) {
+    // Remember the triggering element for focus restoration
+    const previousFocus = triggerElement ?? document.activeElement;
+    
     // Cancel any pending notification timers
     clearTimeout(announcementTimer);
     clearTimeout(fadeTimer);
@@ -33,7 +36,15 @@ export function showToast(message, type = "success") {
     dismissButton.addEventListener("click", function(){
         clearTimeout(fadeTimer);
         clearTimeout(removalTimer);
+
+        const restoreFocus = toast.contains(document.activeElement);
+
         toast.remove();
+
+        // Restore keyboard focus to the previous element
+        if (restoreFocus && previousFocus?.isConnected) {
+            previousFocus.focus();
+        }
     });
 
     toast.appendChild(toastMessage);

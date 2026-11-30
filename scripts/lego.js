@@ -297,16 +297,16 @@ function displayApiSets(sets) {
                     }
                     
                     if (updatedSet.quantity === 1) {
-                        showToast(`${set.name} successfully added to My Collection.`);
+                        showToast(`${set.name} successfully added to My Collection.`,"success", addButton);
                     } else {
-                        showToast(`${set.name} quantity updated. You now own ${updatedSet.quantity} of this set.`);
+                        showToast(`${set.name} quantity updated. You now own ${updatedSet.quantity} of this set.`, "success", addButton);
                     }
                     
                 }
 
             } catch (error) {
                 console.error("Unable to add LEGO set: ", error);
-                showToast("Unable to add this set right now. Please try again.", "error");
+                showToast("Unable to add this set right now. Please try again.", "error", addButton);
             } finally {
                 addButton.disabled = false;
             }
