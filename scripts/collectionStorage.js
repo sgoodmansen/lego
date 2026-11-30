@@ -58,7 +58,7 @@ export function addToCollection(set) {
             name: set.name,
             theme: set.theme,
             imageUrl: set.imageUrl || null,
-            quantity: 1
+            quantity: quantityToAdd
         };
         collection.push(newSet);  //Add newSet to end of the collection array
     }
