@@ -47,6 +47,14 @@ export function showToast(message, type = "success", triggerElement = null) {
         }
     });
 
+    // Allow keyboard dismissal using Escape
+    toast.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            event.preventDefault();
+            dismissButton.click();
+        }
+    });
+
     toast.appendChild(toastMessage);
     toast.appendChild(dismissButton);
 
