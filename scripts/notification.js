@@ -11,6 +11,15 @@ export function showToast(message, type = "success") {
 
     document.body.appendChild(toast);
 
+    // Announce the notification to screen reader users
+    const liveRegion = document.getElementById(
+        type === "error" ? "toast-alert" : "toast-status"
+    );
+
+    if (liveRegion) {
+        liveRegion.textContent = message;
+    }
+
     //Remove the notification after five seconds
     setTimeout(function() {
         toast.remove();
