@@ -24,7 +24,12 @@ export function showToast(message, type = "success") {
         }, 100);
     }
 
-    //Remove the notification after five seconds
+    // Begin fading out the notification.
+    setTimeout(function() {
+        toast.classList.add("fade-out");
+    }, 4700);
+
+    // Remove the notification after five seconds.
     setTimeout(function() {
         toast.remove();
     }, 5000);
