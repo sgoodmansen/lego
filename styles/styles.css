@@ -796,8 +796,25 @@ footer {
   }
 }
 
+@keyframes toastFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+}
+
+.toast.fade-out {
+  animation: toastFadeOut 0.3s ease-in forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .toast {
+  .toast,
+  .toast.fade-out {
     animation: none;
   }
 }
