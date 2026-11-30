@@ -760,9 +760,9 @@ footer {
 /* TOAST NOTIFICATIONS */
 .toast {
   position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  max-width: 350px;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
   padding: 1rem 1.25rem;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
@@ -869,6 +869,13 @@ footer {
   #add-set-form .form-actions {
     grid-column: 1 / -1;
   }
+}
+
+.toast {
+  bottom: 1.5rem;
+  right: 1.5rem;
+  left: auto;
+  max-width: 350px;
 }
 
 /* DESKTOP */
