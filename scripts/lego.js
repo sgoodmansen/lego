@@ -274,6 +274,8 @@ function displayApiSets(sets) {
             addButton.disabled = true;
 
             try {
+                throw new Error("Testing error notification");
+
                 const themeName = await getThemeName(set.setNumber);
 
                 const selectedSet = {
@@ -305,7 +307,7 @@ function displayApiSets(sets) {
 
             } catch (error) {
                 console.error("Unable to add LEGO set: ", error);
-                alert("Unable to add this set right now. Please try again.");
+                showToast("Unable to add this set right now. Please try again.", "error");
             } finally {
                 addButton.disabled = false;
             }
