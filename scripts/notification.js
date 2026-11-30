@@ -6,4 +6,9 @@ export function showToast(message, type = "success") {
     toast.textContent = message;
 
     document.body.appendChild(toast);
+
+    //Remove the notification after five seconds
+    setTimeout(function() {
+        toast.remove();
+    }, 5000);
 }
