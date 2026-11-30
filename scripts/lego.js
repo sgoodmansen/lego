@@ -294,8 +294,13 @@ function displayApiSets(sets) {
                     if (!collectionStatus.isConnected) {
                         cardInfo.insertBefore(collectionStatus, addButton);
                     }
-
-                    showToast(`${set.name} successfully added to My Collection.`);
+                    
+                    if (updatedSet.quantity === 1) {
+                        showToast(`${set.name} successfully added to My Collection.`);
+                    } else {
+                        showToast(`${set.name} quantity updated. You now own ${updatedSet.quantity} of this set.`);
+                    }
+                    
                 }
 
             } catch (error) {
