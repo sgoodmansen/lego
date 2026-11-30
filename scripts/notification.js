@@ -1,5 +1,14 @@
+let announcementTimer;
+let fadeTimer;
+let removalTimer;
+
 // Display a notification to the user.
 export function showToast(message, type = "success") {
+    // Cancel any pending notification timers
+    clearTimeout(announcementTimer);
+    clearTimeout(fadeTimer);
+    clearTimeout(removalTimer);
+
     // Remove any existing notification
     const existingToast = document.querySelector(".toast");
     existingToast?.remove();
@@ -19,18 +28,18 @@ export function showToast(message, type = "success") {
     if (liveRegion) {
         liveRegion.textContent = "";
 
-        setTimeout(function() {
+        announcementTimer = setTimeout(function() {
             liveRegion.textContent = message;
         }, 100);
     }
 
     // Begin fading out the notification.
-    setTimeout(function() {
+    fadeTimer = setTimeout(function() {
         toast.classList.add("fade-out");
     }, 4700);
 
     // Remove the notification after five seconds.
-    setTimeout(function() {
+    removalTimer = setTimeout(function() {
         toast.remove();
     }, 5000);
 }
