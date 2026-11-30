@@ -17,7 +17,11 @@ export function showToast(message, type = "success") {
     );
 
     if (liveRegion) {
-        liveRegion.textContent = message;
+        liveRegion.textContent = "";
+
+        setTimeout(function() {
+            liveRegion.textContent = message;
+        }, 100);
     }
 
     //Remove the notification after five seconds
