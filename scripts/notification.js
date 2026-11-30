@@ -69,6 +69,8 @@ export function showToast(message, type = "success") {
             }, 5000);
         } 
     }
+
+    scheduleDismissal();
     
     // Pause automatic dismissal while the toast has focus
     toast.addEventListener("focusin", function() {
