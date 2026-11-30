@@ -29,7 +29,7 @@ export function showToast(message, type = "success", triggerElement = null) {
     const dismissButton = document.createElement("button");
     dismissButton.type = "button";
     dismissButton.classList.add("toast-dismiss");
-    dismissButton.textContent = "x";
+    dismissButton.textContent = "*";
     dismissButton.setAttribute("aria-label", "Dismiss notification");
 
     // Handle manual dismissal
@@ -42,7 +42,7 @@ export function showToast(message, type = "success", triggerElement = null) {
         toast.remove();
 
         // Restore keyboard focus to the previous element
-        if (restoreFocus && previousFocus?.isConnected) {
+        if (restoreFocus && previousFocus?.isConnected && !previousFocus.disabled) {
             previousFocus.focus();
         }
     });
@@ -58,12 +58,7 @@ export function showToast(message, type = "success", triggerElement = null) {
     toast.appendChild(toastMessage);
     toast.appendChild(dismissButton);
 
-    // Position the toast in the keyboard navigation sequence
-    if (triggerElement?.isConnected) {
-        triggerElement.insertAdjacentElement("afterend", toast);
-    } else {
-        document.body.appendChild(toast);
-    }
+    document.body.appendChild(toast);
     
     // Announce the notification to screen reader users
     const liveRegion = document.getElementById(
@@ -80,7 +75,7 @@ export function showToast(message, type = "success", triggerElement = null) {
 
     // Schedule Automatic dismissal
     function scheduleDismissal() {
-        if (type != "error") {
+        if (type !== "error") {
             // Begin fading out the notification.
             fadeTimer = setTimeout(function() {
             toast.classList.add("fade-out");
