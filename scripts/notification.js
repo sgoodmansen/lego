@@ -58,9 +58,13 @@ export function showToast(message, type = "success", triggerElement = null) {
     toast.appendChild(toastMessage);
     toast.appendChild(dismissButton);
 
-    document.body.appendChild(toast);
-
-
+    // Position the toast in the keyboard navigation sequence
+    if (triggerElement?.isConnected) {
+        triggerElement.insertAdjacentElement("afterend", toast);
+    } else {
+        document.body.appendChild(toast);
+    }
+    
     // Announce the notification to screen reader users
     const liveRegion = document.getElementById(
         type === "error" ? "toast-alert" : "toast-status"
