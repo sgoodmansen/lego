@@ -31,6 +31,8 @@ export function showToast(message, type = "success", triggerElement = null) {
     dismissButton.classList.add("toast-dismiss");
     dismissButton.textContent = "\u00D7";
     dismissButton.setAttribute("aria-label", "Dismiss notification");
+    dismissButton.title = "Dismiss notification (Esc)";
+    dismissButton.setAttribute("aria-keyshortcuts", "Escape");
 
     // Handle manual dismissal
     dismissButton.addEventListener("click", function(){
