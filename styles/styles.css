@@ -243,6 +243,13 @@ a:hover {
   outline-offset: 3px;
 }
 
+.add-collection-btn:disabled {
+  background-color: #e0e0e0;
+  color: #555;
+  border-color: #ccc;
+  cursor: not-allowed;
+}
+
 /* SEARCH SETS */
 .search {
   display: flex;

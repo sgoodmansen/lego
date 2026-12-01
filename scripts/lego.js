@@ -271,7 +271,10 @@ function displayApiSets(sets) {
         addButton.classList.add("add-to-collection-btn");
 
         addButton.addEventListener("click", async function() {
+            const originalButtonText = addButton.textContent;
+
             addButton.disabled = true;
+            addButton.textContent = "Adding...";
 
             try {
 
@@ -305,6 +308,8 @@ function displayApiSets(sets) {
                 }
 
             } catch (error) {
+                addButton.textContent = originalButtonText;
+                
                 console.error("Unable to add LEGO set: ", error);
                 showToast("Unable to add this set right now. Please try again.", "error", addButton);
             } finally {
