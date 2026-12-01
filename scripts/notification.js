@@ -69,7 +69,11 @@ export function showToast(message, type = "success", triggerElement = null) {
 
     // Schedule Automatic dismissal
     function scheduleDismissal() {
-        if (type !== "error") {
+        // Cancel any previously scheduled dismissal
+        clearTimeout(fadeTimer);
+        clearTimeout(removalTimer);
+
+        if (type !== "error" && toast.isConnected) {
             // Begin fading out the notification.
             fadeTimer = setTimeout(function() {
             toast.classList.add("fade-out");
