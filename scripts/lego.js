@@ -277,8 +277,8 @@ function displayApiSets(sets) {
             addButton.textContent = "Adding...";
 
             try {
-                await new Promise(resolve => setTimeout(resolve, 5000));
-                const themeName = await getThemeName(set.setNumber);
+                const collectedSet = findSetInCollection(set.setNumber);
+                const themeName = collectedSet?.theme || await getThemeName(set.setNumber);
 
                 const selectedSet = {
                     setNumber: set.setNumber,
