@@ -1,4 +1,4 @@
-import { addToCollection } from "./collectionStorage.js";
+import { addToCollection, findSetInCollection } from "./collectionStorage.js";
 
 // Retrieve the LEGO set number from the page URL
 const params = new URLSearchParams(window.location.search);
@@ -89,6 +89,10 @@ async function getSetDetails(setNumber) {
         instructionsLink.rel = "noopener noreferrer";
 
         infoContainer.appendChild(instructionsLink);
+
+        // Check whether the LEGO set is already in My Collection
+        const existingSet = findSetInCollection(data.set_num);
+        console.log("Existing collection set:", existingSet);
 
         // Create the Add to My Collection button
         const addButton = document.createElement("button");
