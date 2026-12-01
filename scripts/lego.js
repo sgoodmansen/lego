@@ -277,7 +277,7 @@ function displayApiSets(sets) {
             addButton.textContent = "Adding...";
 
             try {
-
+                await new Promise(resolve => setTimeout(resolve, 5000));
                 const themeName = await getThemeName(set.setNumber);
 
                 const selectedSet = {
@@ -309,7 +309,7 @@ function displayApiSets(sets) {
 
             } catch (error) {
                 addButton.textContent = originalButtonText;
-                
+
                 console.error("Unable to add LEGO set: ", error);
                 showToast("Unable to add this set right now. Please try again.", "error", addButton);
             } finally {
