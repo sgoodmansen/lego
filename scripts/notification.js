@@ -47,14 +47,6 @@ export function showToast(message, type = "success", triggerElement = null) {
         }
     });
 
-    // Allow keyboard dismissal using Escape
-    toast.addEventListener("keydown", function(event) {
-        if (event.key === "Escape") {
-            event.preventDefault();
-            dismissButton.click();
-        }
-    });
-
     toast.appendChild(toastMessage);
     toast.appendChild(dismissButton);
 
@@ -105,3 +97,21 @@ export function showToast(message, type = "success", triggerElement = null) {
         }
     });
 }
+
+// Allow global keyboard dismissal of notifications
+document.addEventListener("keydown", function(event) {
+    if(event.key !== "Escape" || event.defaultPrevented) {
+        return;
+    }
+
+    // Do not interfere with an open modal dialog
+    if (document.querySelector("dialog[open]")) {
+        return;
+    }
+
+    const dismissButton = document.querySelector(".toast-dismiss");
+
+    if (dismissButton) {
+        dismissButton.click();
+    }
+});
