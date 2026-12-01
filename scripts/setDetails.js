@@ -1,4 +1,5 @@
 import { addToCollection, findSetInCollection } from "./collectionStorage.js";
+import { showToast } from "./notification.js";
 
 // Retrieve the LEGO set number from the page URL
 const params = new URLSearchParams(window.location.search);
@@ -112,12 +113,6 @@ async function getSetDetails(setNumber) {
         addButton.classList.add("add-collection-btn");
         infoContainer.appendChild(addButton);
 
-        const saveMessage = document.createElement("p");
-        saveMessage.classList.add("save-message");
-        saveMessage.setAttribute("role", "status");
-        saveMessage.setAttribute("aria-live", "polite");
-        infoContainer.appendChild(saveMessage);
-
         // Add the image and information sections to the card
         detailsCard.appendChild(imageContainer);
         detailsCard.appendChild(infoContainer);
@@ -147,8 +142,22 @@ async function getSetDetails(setNumber) {
                     infoContainer.insertBefore(collectionStatus, addButton);
                 }
             }
-            
+
             addButton.textContent = "Add Another";
+
+            if (updatedSet.quantity === 1) {
+                showToast(
+                    `${data.name} successfully added to My Collection.`,
+                    "success",
+                    addButton
+                );
+            } else {
+                showToast(
+                    `${data.name} quantity updated. You now own ${updatedSet.quantity} of this set.`,
+                    "success",
+                    addButton
+                );
+            }
         });
     } catch (error) {
         console.error("Error retrieving LEGO set: ", error);
