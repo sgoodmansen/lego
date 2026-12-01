@@ -92,11 +92,23 @@ async function getSetDetails(setNumber) {
 
         // Check whether the LEGO set is already in My Collection
         const existingSet = findSetInCollection(data.set_num);
-        console.log("Existing collection set:", existingSet);
+
+        // Create the collection status message
+        const collectionStatus = document.createElement("p");
+        collectionStatus.classList.add("collection-status");
+
+        if (existingSet) {
+            collectionStatus.textContent = 
+            `In My Collection · Qty: ${existingSet.quantity}`;
+
+            infoContainer.appendChild(collectionStatus);
+        }
 
         // Create the Add to My Collection button
         const addButton = document.createElement("button");
-        addButton.textContent = "Add to My Collection";
+        addButton.textContent = existingSet
+            ? "Add Another"
+            : "Add to My Collection";
         addButton.classList.add("add-collection-btn");
         infoContainer.appendChild(addButton);
 
