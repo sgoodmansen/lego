@@ -136,9 +136,19 @@ async function getSetDetails(setNumber) {
             console.log("Selected set image URL: ", selectedSet.imageUrl);
 
             addToCollection(selectedSet);
-            saveMessage.textContent = `${data.name} added to your collection!`;
+            // Retrieve the updated collection information
+            const updatedSet = findSetInCollection(data.set_num);
 
-            console.log("Added to collection: ", selectedSet);
+            if (updatedSet) {
+                collectionStatus.textContent = 
+                `In My Collection · Qty: ${updatedSet.quantity}`;
+
+                if (!collectionStatus.isConnected) {
+                    infoContainer.insertBefore(collectionStatus, addButton);
+                }
+            }
+            
+            addButton.textContent = "Add Another";
         });
     } catch (error) {
         console.error("Error retrieving LEGO set: ", error);
