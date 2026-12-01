@@ -94,10 +94,27 @@ export function showToast(message, type = "success", triggerElement = null) {
 
     // Restart automatic dismissal when focus leaves
     toast.addEventListener("focusout", function(event) {
-        if (!toast.contains(event.relatedTarget)) {
+        if (!toast.contains(event.relatedTarget)&&
+            !toast.matches(":hover")
+        ) {
             scheduleDismissal();
         }
     });
+
+    // Pause automatic dismissal while hovering
+    toast.addEventListener("mouseenter", function() {
+        clearTimeout(fadeTimer);
+        clearTimeout(removalTimer);
+
+        toast.classList.remove("fade-out");
+    })
+
+    // Restart automatic dismissal when the mouse leaves
+    toast.addEventListener("mouseleave", function() {
+        if (!toast.contains(document.activeElement)) {
+            scheduleDismissal();
+        }
+    })
 }
 
 // Allow global keyboard dismissal of notifications
