@@ -14,6 +14,8 @@ export function showToast(message, type = "success", triggerElement = null) {
 
     // Remove any existing notification
     const existingToast = document.querySelector(".toast");
+    
+    const transferFocus = existingToast?.contains(document.activeElement) ?? false;
     existingToast?.remove();
 
     const toast = document.createElement("div");
@@ -119,6 +121,11 @@ export function showToast(message, type = "success", triggerElement = null) {
             scheduleDismissal();
         }
     })
+
+    // Preserve keyboard focus when replacing a notification
+    if (transferFocus) {
+        dismissButton.focus({ preventScroll: true });
+    }
 }
 
 // Allow global keyboard dismissal of notifications
