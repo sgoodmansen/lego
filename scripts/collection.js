@@ -61,7 +61,11 @@ function displayCollection() {
             addButton.classList.add("button", "add-another-btn");
 
             addButton.addEventListener("click", function() {
-                addToCollection(set);
+                addToCollection({
+                    ...set, 
+                    quantity: 1 
+                });
+                
                 myCollection = getCollection();
                 displayCollection();
             });
