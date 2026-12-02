@@ -115,7 +115,7 @@ function displayCollection() {
 
             removeButton.addEventListener("click", function() {
                 if (set.quantity > 1) {
-                    const updatedQuantity = set.quantity -= 1;
+                    const updatedQuantity = set.quantity - 1;
 
                     const updatedCollection = myCollection.map(function(item) {
                         if(String(item.setNumber) === String(set.setNumber)) {
@@ -130,7 +130,7 @@ function displayCollection() {
 
                     try {
                         throw new Error("Simulated storage failure");
-                        saveCollection(myCollection); // Save collection to localStorage
+                        saveCollection(updatedCollection); // Save collection to localStorage
                         } catch (error) {
                         console.error("Unable to remove LEGO set copy:", error);
 
@@ -153,7 +153,7 @@ function displayCollection() {
                     );
 
                     showToast(
-                        `One copy of ${set.name} removed. You now own ${set.quantity} of this set.`,
+                        `One copy of ${set.name} removed. You now own ${updatedQuantity} of this set.`,
                         "success",
                         focusButton ?? showAddSetFormButton
                     );
