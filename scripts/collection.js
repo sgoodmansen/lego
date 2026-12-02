@@ -76,24 +76,35 @@ function displayCollection() {
             addButton.classList.add("button", "add-another-btn");
 
             addButton.addEventListener("click", function() {
-                addToCollection({
-                    ...set, 
-                    quantity: 1 
-                });
+                try {
+                    throw new Error("Simulated storage failure");
+                    addToCollection({
+                        ...set, 
+                        quantity: 1 
+                    });
                 
-                myCollection = getCollection();
+                    myCollection = getCollection();
 
-                const updatedSet = findSetInCollection(set.setNumber);
+                    const updatedSet = findSetInCollection(set.setNumber);
 
-                displayCollection();
+                    displayCollection();
 
-                const focusButton = restoreCollectionFocus(set.setNumber, ".add-another-btn");
+                    const focusButton = restoreCollectionFocus(set.setNumber, ".add-another-btn");
 
-                if (updatedSet) {
+                    if (updatedSet) {
+                        showToast(
+                            `${updatedSet.name} quantity updated. You now own ${updatedSet.quantity} of this set.`,
+                            "success",
+                            focusButton ?? showAddSetFormButton
+                        );
+                    }
+                } catch (error) {
+                    console.error("Unable to update collection:", error);
+
                     showToast(
-                        `${updatedSet.name} quantity updated. You now own ${updatedSet.quantity} of this set.`,
-                        "success",
-                        focusButton ?? showAddSetFormButton
+                        `Unable to add another copy of ${set.name}. Please try again.`,
+                        "error",
+                        addButton
                     );
                 }
             });
