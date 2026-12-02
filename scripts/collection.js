@@ -67,7 +67,18 @@ function displayCollection() {
                 });
                 
                 myCollection = getCollection();
+
+                const updatedSet = findSetInCollection(set.setNumber);
+
                 displayCollection();
+
+                if (updatedSet) {
+                    showToast(
+                        `${updatedSet.name} quantity updated. You now own ${updatedSet.quantity} of this set.`,
+                        "success",
+                        showAddSetFormButton
+                    );
+                }
             });
 
             const removeButton = document.createElement("button");
