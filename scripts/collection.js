@@ -129,8 +129,9 @@ function displayCollection() {
                     });
 
                     try {
+                        throw new Error("Simulated storage failure");
                         saveCollection(myCollection); // Save collection to localStorage
-                    } catch (error) {
+                        } catch (error) {
                         console.error("Unable to remove LEGO set copy:", error);
 
                         showToast(
@@ -143,7 +144,7 @@ function displayCollection() {
                     }
 
                     myCollection = updatedCollection;
-                    
+
                     displayCollection();
 
                     const focusButton = restoreCollectionFocus(
