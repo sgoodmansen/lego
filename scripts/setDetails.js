@@ -122,6 +122,7 @@ async function getSetDetails(setNumber) {
 
         addButton.addEventListener("click", function() {
             try {
+                throw new Error("Testing collection storage error");
                 const selectedSet = {
                     setNumber: data.set_num,
                     name: data.name,
