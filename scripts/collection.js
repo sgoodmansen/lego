@@ -1,4 +1,4 @@
-import { getCollection, saveCollection, addToCollection } from "./collectionStorage.js";
+import { getCollection, saveCollection, addToCollection, findSetInCollection } from "./collectionStorage.js";
 import { showToast } from "./notification.js";
 
 // Retrieve the visitor's saved LEGO collection.
@@ -177,13 +177,32 @@ addSetForm.addEventListener("submit", function(event) {
         quantity: setQuantity
     };
 
+    const existingSet = findSetInCollection(setNumber);
+
     addToCollection(newSet);
     myCollection = getCollection();
 
+    const updatedSet = findSetInCollection(setNumber);
+    
     displayCollection();
     addSetForm.reset();
     addSetForm.hidden = true;
 
+    if (updatedSet) {
+        if(!existingSet) {
+            showToast(
+                `${updatedSet.name} successfully added to My Collection. Quantity: ${updatedSet.quantity}`,
+                "success",
+                showAddSetFormButton
+            );
+        } else {
+            showToast(
+                `${updatedSet.name} quantity updated. You now own ${updatedSet.quantity} of this set.`,
+                "success",
+                showAddSetFormButton
+            );
+        }
+    }
 });
 
 cancelRemoveButton.addEventListener("click", function() {
