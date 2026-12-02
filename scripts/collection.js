@@ -92,6 +92,12 @@ function displayCollection() {
 
                     saveCollection(myCollection); // Save collection to localStorage
                     displayCollection();
+
+                    showToast(
+                        `One copy of ${set.name} removed. You now own ${set.quantity} of this set.`,
+                        "success",
+                        showAddSetFormButton
+                    );
                 } else { 
                     setToRemove = set;
                     removeDialog.showModal();
