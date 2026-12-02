@@ -129,7 +129,6 @@ function displayCollection() {
                     });
 
                     try {
-                        throw new Error("Simulated storage failure");
                         saveCollection(updatedCollection); // Save collection to localStorage
                         } catch (error) {
                         console.error("Unable to remove LEGO set copy:", error);
