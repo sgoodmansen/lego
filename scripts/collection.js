@@ -27,6 +27,7 @@ function displayCollection() {
         const card = document.createElement("article");
 
         card.classList.add("collection-card");
+        card.dataset.setNumber = set.setNumber;
 
             const cardImage = document.createElement("img");
             cardImage.classList.add("collection-image");
