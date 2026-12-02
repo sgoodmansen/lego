@@ -77,7 +77,6 @@ function displayCollection() {
 
             addButton.addEventListener("click", function() {
                 try {
-                    throw new Error("Simulated storage failure");
                     addToCollection({
                         ...set, 
                         quantity: 1 
