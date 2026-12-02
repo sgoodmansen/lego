@@ -107,6 +107,7 @@ async function getSetDetails(setNumber) {
 
         // Create the Add to My Collection button
         const addButton = document.createElement("button");
+        addButton.type = "button";
         addButton.textContent = existingSet
             ? "Add Another"
             : "Add to My Collection";
