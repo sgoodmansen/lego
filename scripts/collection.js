@@ -115,9 +115,35 @@ function displayCollection() {
 
             removeButton.addEventListener("click", function() {
                 if (set.quantity > 1) {
-                    set.quantity -= 1;
+                    const updatedQuantity = set.quantity -= 1;
 
-                    saveCollection(myCollection); // Save collection to localStorage
+                    const updatedCollection = myCollection.map(function(item) {
+                        if(String(item.setNumber) === String(set.setNumber)) {
+                            return {
+                                ...item,
+                                quantity: updatedQuantity
+                            };
+                        }
+
+                        return item;
+                    });
+
+                    try {
+                        saveCollection(myCollection); // Save collection to localStorage
+                    } catch (error) {
+                        console.error("Unable to remove LEGO set copy:", error);
+
+                        showToast(
+                            `Unable to remove a copy of ${set.name}. Please try again.`,
+                            "error",
+                            removeButton
+                        );
+
+                        return;
+                    }
+
+                    myCollection = updatedCollection;
+                    
                     displayCollection();
 
                     const focusButton = restoreCollectionFocus(
