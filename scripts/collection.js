@@ -316,7 +316,6 @@ confirmRemoveButton.addEventListener("click", function() {
         });
 
         try {
-            throw new Error("Simulated storage failure");
             saveCollection(updatedCollection);
         } catch (error) {
             console.error("Unable to remove LEGO set:", error);
