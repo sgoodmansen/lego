@@ -309,12 +309,39 @@ confirmRemoveButton.addEventListener("click", function() {
 
     if (index !== -1) {
         const removedSetName = myCollection[index].name;
+        const removedSetNumber = myCollection[index].setNumber;
 
-        myCollection.splice(index, 1);
-        saveCollection(myCollection);
+        const updatedCollection = myCollection.filter(function(item) {
+            return String(item.setNumber) !== String(removedSetNumber);
+        });
+
+        try {
+            saveCollection(updatedCollection);
+        } catch (error) {
+            console.error("Unable to remove LEGO set:", error);
+
+            setToRemove = null;
+            removeDialog.close();
+
+            const focusButton = restoreCollectionFocus(
+                removedSetNumber,
+                ".remove-set-btn"
+            );
+
+            showToast(
+                `Unable to remove ${removedSetName} from My Collection. Please try again.`,
+                "error",
+                focusButton ?? showAddSetFormButton
+            );
+
+            return;
+        }
+
+        myCollection = updatedCollection;
 
         // Identify the next or previous set
-        const nextSet = myCollection[index] ?? myCollection[index - 1];
+        const nextSet =
+            myCollection[index] ?? myCollection[index - 1];
 
         setToRemove = null;
         removeDialog.close();
