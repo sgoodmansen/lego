@@ -228,32 +228,41 @@ addSetForm.addEventListener("submit", function(event) {
         quantity: setQuantity
     };
 
-    const existingSet = findSetInCollection(setNumber);
+    try {
+        const existingSet = findSetInCollection(setNumber);
 
-    addToCollection(newSet);
-    myCollection = getCollection();
+        addToCollection(newSet);
+        myCollection = getCollection();
 
-    const updatedSet = findSetInCollection(setNumber);
-    
-    displayCollection();
-    addSetForm.reset();
-    addSetForm.hidden = true;
-    showAddSetFormButton.focus();
+        const updatedSet = findSetInCollection(setNumber);
 
-    if (updatedSet) {
-        if(!existingSet) {
-            showToast(
-                `${updatedSet.name} successfully added to My Collection. Quantity: ${updatedSet.quantity}`,
-                "success",
-                showAddSetFormButton
-            );
-        } else {
-            showToast(
-                `${updatedSet.name} quantity updated. You now own ${updatedSet.quantity} of this set.`,
-                "success",
-                showAddSetFormButton
-            );
+        displayCollection();
+        addSetForm.reset();
+        addSetForm.hidden = true;
+        showAddSetFormButton.focus();
+
+        if (updatedSet) {
+            if (!existingSet) {
+                showToast(
+                    `${updatedSet.name} successfully added to My Collection. Quantity: ${updatedSet.quantity}.`,
+                    "success",
+                    showAddSetFormButton
+                );
+            } else {
+                showToast(
+                    `${updatedSet.name} quantity updated. You now own ${updatedSet.quantity} of this set.`,
+                    "success",
+                    showAddSetFormButton
+                );
+            }
         }
+    } catch (error){
+        console.error("Unable to save LEGO set:", error);
+
+        showToast(
+            `Unable to save ${setName} to My Collection. Please try again.`,
+            "error"
+        );
     }
 });
 
