@@ -259,21 +259,37 @@ confirmRemoveButton.addEventListener("click", function() {
         return String(item.setNumber) === String(setToRemove.setNumber);
     });
 
-    // Remove set and save
     if (index !== -1) {
         const removedSetName = myCollection[index].name;
 
         myCollection.splice(index, 1);
         saveCollection(myCollection);
 
+        // Identify the next or previous set
+        const nextSet = myCollection[index] ?? myCollection[index - 1];
+
         setToRemove = null;
         removeDialog.close();
         displayCollection();
 
+        let focusButton;
+
+        if (nextSet) {
+            focusButton = restoreCollectionFocus(
+                nextSet.setNumber,
+                ".remove-set-btn"
+            );
+        }
+
+        if (!focusButton) {
+            focusButton = showAddSetFormButton;
+            focusButton.focus();
+        }
+
         showToast(
             `${removedSetName} removed from My Collection.`,
             "success",
-            showAddSetFormButton
+            focusButton
         );
     } else {
         setToRemove = null;
