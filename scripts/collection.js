@@ -152,11 +152,13 @@ const addSetForm = document.querySelector("#add-set-form");
 
 showAddSetFormButton.addEventListener("click", function() {
     addSetForm.hidden = false;
+    setNumberInput.focus();
 });
 
 cancelSetButton.addEventListener("click", function() {
     addSetForm.reset();
     addSetForm.hidden = true;
+    showAddSetFormButton.focus();
 });
 
 const setNumberInput = document.querySelector("#set-number");
@@ -226,6 +228,7 @@ addSetForm.addEventListener("submit", function(event) {
     displayCollection();
     addSetForm.reset();
     addSetForm.hidden = true;
+    showAddSetFormButton.focus();
 
     if (updatedSet) {
         if(!existingSet) {
