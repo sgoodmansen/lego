@@ -227,29 +227,38 @@ cancelRemoveButton.addEventListener("click", function() {
 })
 
 confirmRemoveButton.addEventListener("click", function() {
-    console.log("Confirm Remove Set button clicked");
-
-    // check if set was selected
+    // Check if set was selected
     if (setToRemove === null) {
         return;
     }
 
-    //find the selected set
+    // Find the selected set
     const index = myCollection.findIndex(function(item) {
         return String(item.setNumber) === String(setToRemove.setNumber);
     });
 
-    // remove set and save
+    // Remove set and save
     if (index !== -1) {
+        const removedSetName = myCollection[index].name;
+
         myCollection.splice(index, 1);
         saveCollection(myCollection);
-    }
 
-    setToRemove = null;    //reset variable
-    removeDialog.close();  //close modal dialog
-    displayCollection();   //refresh collection list
-})
+        setToRemove = null;
+        removeDialog.close();
+        displayCollection();
+
+        showToast(
+            `${removedSetName} removed from My Collection.`,
+            "success",
+            showAddSetFormButton
+        );
+    } else {
+        setToRemove = null;
+        removeDialog.close();
+    }
+});
 
 removeDialog.addEventListener("close", function() {
     setToRemove = null;
-})
+});
