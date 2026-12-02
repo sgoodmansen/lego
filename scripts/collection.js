@@ -1,4 +1,5 @@
 import { getCollection, saveCollection, addToCollection } from "./collectionStorage.js";
+import { showToast } from "./notification.js";
 
 // Retrieve the visitor's saved LEGO collection.
 // if no collection exists, start with an empty array
