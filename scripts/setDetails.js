@@ -121,40 +121,48 @@ async function getSetDetails(setNumber) {
         detailsContainer.appendChild(detailsCard);
 
         addButton.addEventListener("click", function() {
-            const selectedSet = {
-                setNumber: data.set_num,
-                name: data.name,
-                theme: data.theme_name,
-                imageUrl: data.set_img_url
-            };
+            try {
+                const selectedSet = {
+                    setNumber: data.set_num,
+                    name: data.name,
+                    theme: data.theme_name,
+                    imageUrl: data.set_img_url
+                };
 
-            console.log("Selected set image URL: ", selectedSet.imageUrl);
+                addToCollection(selectedSet);
 
-            addToCollection(selectedSet);
-            // Retrieve the updated collection information
-            const updatedSet = findSetInCollection(data.set_num);
+                const updatedSet = findSetInCollection(data.set_num);
 
-            if (updatedSet) {
-                collectionStatus.textContent = 
-                `In My Collection · Qty: ${updatedSet.quantity}`;
+                if (updatedSet) {
+                    collectionStatus.textContent = 
+                        `In My Collection · Qty: ${updatedSet.quantity}`;
 
-                if (!collectionStatus.isConnected) {
-                    infoContainer.insertBefore(collectionStatus, addButton);
+                    if (!collectionStatus.isConnected) {
+                        infoContainer.insertBefore(collectionStatus, addButton);
+                    }
+
+                    addButton.textContent = "Add Another";
+
+                    if (updatedSet.quantity === 1) {
+                        showToast(
+                            `${data.name} successfully added to My Collection.`,
+                            "success",
+                            addButton
+                        );
+                    } else {
+                        showToast(
+                            `${data.name} quantity updated. You now own ${updatedSet.quantity} of this set.`,
+                            "success",
+                            addButton
+                        );
+                    }
                 }
-            }
+            } catch (error) {
+                console.error("Unable to add LEGO set:", error);
 
-            addButton.textContent = "Add Another";
-
-            if (updatedSet.quantity === 1) {
                 showToast(
-                    `${data.name} successfully added to My Collection.`,
-                    "success",
-                    addButton
-                );
-            } else {
-                showToast(
-                    `${data.name} quantity updated. You now own ${updatedSet.quantity} of this set.`,
-                    "success",
+                    "Unable to add this set right now. Please try again.",
+                    "error",
                     addButton
                 );
             }
