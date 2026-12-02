@@ -230,7 +230,7 @@ addSetForm.addEventListener("submit", function(event) {
 
     try {
         const existingSet = findSetInCollection(setNumber);
-
+        throw new Error("Simulated storage failure");
         addToCollection(newSet);
         myCollection = getCollection();
 
