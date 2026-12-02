@@ -13,6 +13,20 @@ const removeDialog = document.querySelector("#remove-set-dialog");
 const cancelRemoveButton = document.querySelector("#cancel-remove-btn");
 const confirmRemoveButton = document.querySelector("#confirm-remove-btn");
 
+function restoreCollectionFocus(setNumber, buttonSelector) {
+    const card = collectionList.querySelector(
+        `[data-set-number="${CSS.escape(String(setNumber))}"]`
+    );
+
+    const button = card?.querySelector(buttonSelector);
+
+    if (button) {
+        button.focus();
+    }
+
+    return button;
+}
+
 function displayCollection() {
     collectionList.innerHTML = "";
 
@@ -73,11 +87,13 @@ function displayCollection() {
 
                 displayCollection();
 
+                const focusButton = restoreCollectionFocus(set.setNumber, ".add-another-btn");
+
                 if (updatedSet) {
                     showToast(
                         `${updatedSet.name} quantity updated. You now own ${updatedSet.quantity} of this set.`,
                         "success",
-                        showAddSetFormButton
+                        focusButton ?? showAddSetFormButton
                     );
                 }
             });
@@ -94,10 +110,15 @@ function displayCollection() {
                     saveCollection(myCollection); // Save collection to localStorage
                     displayCollection();
 
+                    const focusButton = restoreCollectionFocus(
+                        set.setNumber,
+                        ".remove-set-btn"
+                    );
+
                     showToast(
                         `One copy of ${set.name} removed. You now own ${set.quantity} of this set.`,
                         "success",
-                        showAddSetFormButton
+                        focusButton ?? showAddSetFormButton
                     );
                 } else { 
                     setToRemove = set;
