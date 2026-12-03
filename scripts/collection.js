@@ -196,9 +196,11 @@ cancelSetButton.addEventListener("click", function() {
     showAddSetFormButton.focus();
 });
 
+
 const setNumberInput = document.querySelector("#set-number");
 const setNameInput = document.querySelector("#set-name");
 const setThemeInput = document.querySelector("#set-theme");
+const setQuantityInput = document.querySelector("#set-quantity");
 
 setNumberInput.addEventListener("input", function() {
     setNumberInput.setCustomValidity("");
@@ -215,10 +217,10 @@ setThemeInput.addEventListener("input", function() {
 addSetForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const setNumber = document.querySelector("#set-number").value.trim();
-    const setName = document.querySelector("#set-name").value.trim();
-    const setTheme = document.querySelector("#set-theme").value.trim();
-    const setQuantity = Number(document.querySelector("#set-quantity").value);
+    const setNumber = setNumberInput.value.trim();
+    const setName = setNameInput.value.trim();
+    const setTheme = setThemeInput.value.trim();
+    const setQuantity = Number(setQuantityInput.value);
 
     if (setNumber === "") {
         setNumberInput.setCustomValidity("Please enter a valid LEGO set number");
