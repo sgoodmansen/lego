@@ -212,11 +212,28 @@ function displayApiSets(sets) {
         return;
     }
 
+    let collectionAvailable = true;
+
     sets.forEach(function(set,index) {
         const card = document.createElement("article");
         card.classList.add("set-card");
 
-        const existingSet = findSetInCollection(set.setNumber);
+        let existingSet;
+
+        if (collectionAvailable) {
+            try {
+                existingSet = findSetInCollection(set.setNumber);
+            } catch (error) {
+                collectionAvailable = false;
+
+                console.error("Unable to load LEGO collection:", error);
+
+                showToast(
+                    "Unable to load your LEGO collection.",
+                    "error"
+                );
+            }
+        }
 
         const cardInfo = document.createElement("div");
         cardInfo.classList.add("set-info");
@@ -272,6 +289,11 @@ function displayApiSets(sets) {
             ? "Add Another"
             : "Add to Collection";
         addButton.classList.add("add-to-collection-btn");
+
+        if (!collectionAvailable) {
+            addButton.disabled = true;
+            addButton.textContent = "Collection Unavailable";
+        }
 
         addButton.addEventListener("click", async function() {
             const originalButtonText = addButton.textContent;
