@@ -3,13 +3,17 @@ import { showToast } from "./notification.js";
 
 // Retrieve the LEGO set number from the page URL
 const params = new URLSearchParams(window.location.search);
-
-const setNumber = params.get("set");
+const setNumber = params.get("set")?.trim();
 
 // Find the container where LEGO set details will appear
 const detailsContainer = document.querySelector("#set-details-container");
 
-console.log("Selected LEGO set: ", setNumber);
+if (!setNumber) {
+    detailsContainer.textContent =
+        "No LEGO set was selected. Please return to Explore and choose a set.";
+} else {
+    getSetDetails(setNumber);
+}
 
 if (!setNumber || !setNumber.trim()) {
     detailsContainer.textContent = "No LEGO set was selected. Please return to Explore and choose a set.";    
