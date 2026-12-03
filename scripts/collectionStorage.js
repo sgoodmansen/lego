@@ -17,9 +17,9 @@ export function saveCollection(collection) {
 
 // accepts a LEGO set number and converts it to a consistent format for comparison
 function normalizeSetNumber(setNumber) {
-    const number = String(setNumber);
+    const number = String(setNumber).trim();
 
-    return number.endsWith("-1")
+    return /-\d+/.test(number)
         ? number
         : `${number}-1`;
 }
@@ -42,8 +42,6 @@ export function addToCollection(set) {
     const existingSet = collection.find(function(item) {
         return normalizeSetNumber(item.setNumber) === normalizeSetNumber(set.setNumber);
     });
-
-    console.log("Existing set: ", existingSet);
 
     if (existingSet) {
         existingSet.quantity += quantityToAdd;
