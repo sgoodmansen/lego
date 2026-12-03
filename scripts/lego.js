@@ -1,5 +1,6 @@
 import { addToCollection, findSetInCollection } from "./collectionStorage.js";
 import { showToast } from "./notification.js";
+import { setImageWithFallback } from "./imageUtils.js";
 
 const legoContainer = document.querySelector('#lego-sets');
 const paginationContainer = document.querySelector("#pagination");
@@ -221,12 +222,14 @@ function displayApiSets(sets) {
         cardInfo.classList.add("set-info");
 
         const image = document.createElement("img");
-        image.src = set.image;
-        image.alt = set.name;
+
         image.loading = index < 2 ? "eager" : "lazy";
+
         if (index === 0) {
             image.fetchPriority = "high";
         }
+
+        setImageWithFallback(image, set.image, set.name);
 
         const imageLink = document.createElement("a");
         imageLink.href = `set-details.html?set=${encodeURIComponent(set.setNumber)}`;
