@@ -106,12 +106,6 @@ async function loadLegoSets(searchTerm, page = 1, focusButton = null, focusFirst
 
         const data = await response.json();
 
-        console.log("Total matching sets:", data.count);
-        console.log("Next page:", data.next);
-        console.log("Previous page:", data.previous);
-        
-        console.log("Explore API results: ", data.results);
-
         const apiSets = data.results.map(function(set) {
             return {
                 setNumber: set.set_num,
@@ -140,7 +134,6 @@ async function loadLegoSets(searchTerm, page = 1, focusButton = null, focusFirst
             }
         }
 
-        console.log("Converted LEGO sets: ", apiSets);
     } catch (error) {
         if (error.name === "AbortError" || controller !== currentController) {
             return;
@@ -160,6 +153,7 @@ async function loadLegoSets(searchTerm, page = 1, focusButton = null, focusFirst
     } finally {
         if (controller === currentController) {
             legoContainer.classList.remove("is-loading");
+            currentController = null;
         }
     }
 }
