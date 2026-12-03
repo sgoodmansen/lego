@@ -243,7 +243,8 @@ a:hover {
   outline-offset: 3px;
 }
 
-.add-to-collection-btn:disabled {
+.add-to-collection-btn:disabled,
+.add-collection-btn:disabled {
   background-color: #e0e0e0;
   color: #555;
   border-color: #ccc;
