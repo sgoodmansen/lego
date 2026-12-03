@@ -22,6 +22,7 @@ let currentController = null;
 let currentPage = 1;
 let currentSearchTerm = ""
 
+// Search form event listeners
 searchForm.addEventListener("submit", function(event) {
     event.preventDefault();
     searchSets();
@@ -31,7 +32,7 @@ searchInput.addEventListener("input", function(){
     searchInput.setCustomValidity("");
 })
 
-// When clear button is clicked
+// Clear search and reset state
 clearButton.addEventListener("click", () => {
     //Clear the search field and validation
     searchInput.value = "";
@@ -59,6 +60,7 @@ clearButton.addEventListener("click", () => {
     searchInput.focus();
 });
 
+// Search input validation
 function searchSets() {
     const query = searchInput.value.trim();
 
@@ -74,6 +76,7 @@ function searchSets() {
     loadLegoSets(query);
 }
 
+// Retrieve LEGO sets from the API
 async function loadLegoSets(searchTerm, page = 1, focusButton = null, focusFirstResult = false) {
     currentSearchTerm = searchTerm;
     currentPage = page;
@@ -158,6 +161,7 @@ async function loadLegoSets(searchTerm, page = 1, focusButton = null, focusFirst
     }
 }
 
+// Retrieve LEGO set theme information
 async function getThemeName(setNumber) {
     const response = await fetch(
         `/.netlify/functions/getLegoSet?set=${encodeURIComponent(setNumber)}`
@@ -172,6 +176,7 @@ async function getThemeName(setNumber) {
     return data.theme_name;
 }
 
+// Render search results and empty states
 function displayApiSets(sets) {
     legoContainer.replaceChildren();
 
@@ -295,6 +300,7 @@ function displayApiSets(sets) {
             addButton.textContent = "Collection Unavailable";
         }
 
+        // Add LEGO set to My Collection
         addButton.addEventListener("click", async function() {
             const originalButtonText = addButton.textContent;
 
@@ -351,6 +357,7 @@ function displayApiSets(sets) {
     });
 }
 
+// Pagination controls and focus management
 function displayPagination(totalResults, focusButton = null) {
     const pageSize = 18;
     const totalPages = Math.ceil(totalResults / pageSize);
