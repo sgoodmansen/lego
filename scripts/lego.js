@@ -1,18 +1,26 @@
+// ========================================
+// Module imports
+// ========================================
 import { addToCollection, findSetInCollection } from "./collectionStorage.js";
 import { showToast } from "./notification.js";
 import { setImageWithFallback } from "./imageUtils.js";
 
+// ========================================
+// DOM references
+// ========================================
 const legoContainer = document.querySelector('#lego-sets');
 const paginationContainer = document.querySelector("#pagination");
+const loadingStatus = document.querySelector("#loading-status");
+const searchInput = document.getElementById("search");
+const searchForm = document.querySelector("#search-form");
+const clearButton = document.getElementById("clear-btn");
 
+// ========================================
+// Search state
+// ========================================
 let currentController = null;
 let currentPage = 1;
 let currentSearchTerm = ""
-
-const loadingStatus = document.querySelector("#loading-status");
-
-const searchInput = document.getElementById("search");
-const searchForm = document.querySelector("#search-form");
 
 searchForm.addEventListener("submit", function(event) {
     event.preventDefault();
@@ -24,7 +32,7 @@ searchInput.addEventListener("input", function(){
 })
 
 // When clear button is clicked
-document.getElementById("clear-btn").addEventListener("click", () => {
+clearButton.addEventListener("click", () => {
     //Clear the search field and validation
     searchInput.value = "";
     searchInput.setCustomValidity("");
