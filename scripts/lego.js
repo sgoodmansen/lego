@@ -173,7 +173,7 @@ async function getThemeName(setNumber) {
 }
 
 function displayApiSets(sets) {
-    legoContainer.innerHTML = "";
+    legoContainer.replaceChildren();
 
     if (sets.length === 0) {
         const emptyState = document.createElement("div");
@@ -385,7 +385,4 @@ function displayPagination(totalResults, focusButton = null) {
             block: "start",
         });
     });
-
-    console.log("Current page: ", currentPage);
-    console.log("Total pages: ", totalPages);
 }
