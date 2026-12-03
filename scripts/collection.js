@@ -3,6 +3,7 @@
 // ========================================
 import { getCollection, saveCollection, addToCollection, findSetInCollection } from "./collectionStorage.js";
 import { showToast } from "./notification.js";
+import { setImageWithFallback } from "./imageUtils.js";
 
 // ========================================
 // Collection state and DOM references
@@ -56,13 +57,7 @@ function displayCollection() {
             const cardImage = document.createElement("img");
             cardImage.classList.add("collection-image");
 
-            if (set.imageUrl) {
-                cardImage.src = set.imageUrl;
-                cardImage.alt = `LEGO set: ${set.name}`;
-            } else {
-                cardImage.src = "images/lego-placeholder.svg";
-                cardImage.alt = "LEGO set image unavailable"
-            }
+            setImageWithFallback(cardImage, set.imageUrl, `LEGO set: ${set.name}`);
 
             const cardName = document.createElement("h3");
             const nameLink = document.createElement("a");
