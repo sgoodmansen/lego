@@ -96,7 +96,16 @@ async function getSetDetails(setNumber) {
         infoContainer.appendChild(instructionsLink);
 
         // Check whether the LEGO set is already in My Collection
-        const existingSet = findSetInCollection(data.set_num);
+        let existingSet;
+        let collectionAvailable = true;
+
+        try {
+            existingSet = findSetInCollection(data.set_num);
+        } catch (error) {
+            collectionAvailable = false;
+
+            console.error("Unable to load LEGO collection:", error);
+        }
 
         // Create the collection status message
         const collectionStatus = document.createElement("p");
@@ -117,6 +126,18 @@ async function getSetDetails(setNumber) {
             : "Add to My Collection";
         addButton.classList.add("add-collection-btn");
         infoContainer.appendChild(addButton);
+        
+        if (!collectionAvailable) {
+            addButton.disabled = true;
+
+            const collectionError = document.createElement("p");
+            collectionError.textContent =
+                "My Collection is currently unavailable. Your saved data has not been changed.";
+
+            infoContainer.appendChild(collectionError);
+
+            showToast("Unable to load your LEGO collection.", "error");
+        }
 
         // Add the image and information sections to the card
         detailsCard.appendChild(imageContainer);
