@@ -4,9 +4,17 @@
 export function getCollection() {
     const savedCollection = localStorage.getItem("legoCollection");
 
-    return savedCollection
-        ? JSON.parse(savedCollection)
-        : [];
+    if (saveCollection === null) {
+        return [];
+    }
+
+    const collection = JSON.parse(savedCollection);
+
+    if (!Array.isArray(collection)) {
+        throw new Error("Stored LEGO collection is not a valid array.");
+    }
+
+    return collection;
 }
 
 //Save the entire LEGO collection to localStorage
