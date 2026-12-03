@@ -1,21 +1,28 @@
 let announcementTimer;
 let fadeTimer;
 let removalTimer;
+let previousFocus = null;
 
 // Display a notification to the user.
 export function showToast(message, type = "success", triggerElement = null) {
-    // Remember the triggering element for focus restoration
-    const previousFocus = triggerElement ?? document.activeElement;
-    
     // Cancel any pending notification timers
     clearTimeout(announcementTimer);
     clearTimeout(fadeTimer);
     clearTimeout(removalTimer);
 
-    // Remove any existing notification
+    // Check whether an existing notification has focus
     const existingToast = document.querySelector(".toast");
-    
+
     const transferFocus = existingToast?.contains(document.activeElement) ?? false;
+
+    // Remember the triggering element for focus restoration
+    if (triggerElement) {
+        previousFocus = triggerElement;
+    } else if (!transferFocus) {
+        previousFocus = document.activeElement;
+    }
+
+    // Remove any existing notification
     existingToast?.remove();
 
     const toast = document.createElement("div");
