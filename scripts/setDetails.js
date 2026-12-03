@@ -100,6 +100,7 @@ async function getSetDetails(setNumber) {
         let collectionAvailable = true;
 
         try {
+             throw new Error("Simulated collection storage failure");
             existingSet = findSetInCollection(data.set_num);
         } catch (error) {
             collectionAvailable = false;
@@ -126,7 +127,7 @@ async function getSetDetails(setNumber) {
             : "Add to My Collection";
         addButton.classList.add("add-collection-btn");
         infoContainer.appendChild(addButton);
-        
+
         if (!collectionAvailable) {
             addButton.disabled = true;
 
