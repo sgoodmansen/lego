@@ -38,6 +38,7 @@ export function showToast(message, type = "success", triggerElement = null) {
 
     // Handle manual dismissal
     dismissButton.addEventListener("click", function(){
+        clearTimeout(announcementTimer);
         clearTimeout(fadeTimer);
         clearTimeout(removalTimer);
 
@@ -113,14 +114,14 @@ export function showToast(message, type = "success", triggerElement = null) {
         clearTimeout(removalTimer);
 
         toast.classList.remove("fade-out");
-    })
+    });
 
     // Restart automatic dismissal when the mouse leaves
     toast.addEventListener("mouseleave", function() {
         if (!toast.contains(document.activeElement)) {
             scheduleDismissal();
         }
-    })
+    });
 
     // Preserve keyboard focus when replacing a notification
     if (transferFocus) {
