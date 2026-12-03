@@ -1,8 +1,13 @@
+// ========================================
+// Module imports
+// ========================================
 import { addToCollection, findSetInCollection } from "./collectionStorage.js";
 import { showToast } from "./notification.js";
 import { setImageWithFallback } from "./imageUtils.js";
 
-// Retrieve the LEGO set number from the page URL
+// ========================================
+// URL parameters and DOM references
+// ========================================
 const params = new URLSearchParams(window.location.search);
 const setNumber = params.get("set")?.trim();
 
@@ -22,8 +27,12 @@ if (!setNumber || !setNumber.trim()) {
     getSetDetails(setNumber.trim());
 }
 
+// ========================================
+// Retrieve and display LEGO set details
+// ========================================
 async function getSetDetails(setNumber) {
     try {
+        // Retrieve LEGO set information from the API
         const response = await fetch(
             `/.netlify/functions/getLegoSet?set=${encodeURIComponent(setNumber)}`
         );
@@ -33,8 +42,6 @@ async function getSetDetails(setNumber) {
         }
 
         const data = await response.json();
-
-        console.log("LEGO set details:", data);
 
         // Remove the loading message
         detailsContainer.textContent = "";
