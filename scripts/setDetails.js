@@ -100,7 +100,6 @@ async function getSetDetails(setNumber) {
         let collectionAvailable = true;
 
         try {
-             throw new Error("Simulated collection storage failure");
             existingSet = findSetInCollection(data.set_num);
         } catch (error) {
             collectionAvailable = false;
