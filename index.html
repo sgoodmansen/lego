@@ -1,121 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Welcome to Brick Archive, your personal LEGO collection manager. Discover LEGO sets, organize your collection, and keep track of the sets you own.">
-    <meta name="author" content="Spencer Goodmansen">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Welcome to Brick Archive, your personal LEGO collection manager. Discover LEGO sets, organize your collection, and keep track of the sets you own."
+    />
+    <meta name="author" content="Spencer Goodmansen" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Brick Archive | Home">
-    <meta property="og:description" content="Welcome to Brick Archive, your personal LEGO collection manager. Discover LEGO sets, organize your collection, and keep track of the sets you own.">
-    <meta property="og:url" content="https://sgoodmansen.github.io/lego/index.html">
-    <meta property="og:image" content="images/social-preview.png">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Brick Archive | Home" />
+    <meta
+      property="og:description"
+      content="Welcome to Brick Archive, your personal LEGO collection manager. Discover LEGO sets, organize your collection, and keep track of the sets you own."
+    />
+    <meta
+      property="og:url"
+      content="https://sgoodmansen.github.io/lego/index.html"
+    />
+    <meta property="og:image" content="images/social-preview.png" />
 
     <!-- X Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Brick Archive | Home">
-    <meta name="twitter:description" content="Welcome to Brick Archive, your personal LEGO collection manager. Discover LEGO sets, organize your collection, and keep track of the sets you own.">
-    <meta name="twitter:image" content="images/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Brick Archive | Home" />
+    <meta
+      name="twitter:description"
+      content="Welcome to Brick Archive, your personal LEGO collection manager. Discover LEGO sets, organize your collection, and keep track of the sets you own."
+    />
+    <meta name="twitter:image" content="images/social-preview.png" />
 
     <!-- Icons -->
-    <link rel="icon" href="images/favicon-32x32.png">
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="icon" href="images/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 
     <title>Brick Archive | Home</title>
 
-    <link rel="stylesheet" href="styles/styles.css">
-</head>
+    <link rel="stylesheet" href="styles/styles.css" />
+  </head>
 
-<body>
+  <body>
+    <header>
+      <a href="index.html"
+        ><img src="images/brick_logo.png" alt="Brick Archive logo" class="logo"
+      /></a>
 
-<header>
-    <a href="index.html"><img src="images/brick_logo.png" alt="Brick Archive logo" class="logo"></a>
-
-    <button 
-        type="button"    
+      <button
+        type="button"
         class="menu-toggle"
         id="menu-button"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
         aria-controls="main-nav"
-    >
+      >
         ☰
-    </button>
+      </button>
 
-    <nav id="main-nav">
+      <nav id="main-nav">
         <a href="index.html">Home</a>
         <a href="explore.html">LEGO Sets</a>
         <a href="collection.html">My Collection</a>
-    </nav>
-</header>
+      </nav>
+    </header>
 
-
-<section id="hero">
-    <img src="images/lego_hero.png" alt="LEGO hero image" class="hero-img">
-    <h1 class="hero-title">The Brick Archive</h1>
-</section>
-
-
-<main>
-    <section class="feature">
-        <a href="explore.html"><img src="images/lego_set.jpg" alt="LEGO sets"></a>
-        <div class="feature-text">
-            <h2><a href="explore.html">Explore LEGO Sets</a></h2>
-            <p>
-                Dive into the world of LEGO with detailed information from classic themes
-                to the latest releases. Discover new sets and expand your collection.
-            </p>
-        </div>
+    <section id="hero">
+      <img src="images/lego_hero.png" alt="LEGO hero image" class="hero-img" />
+      <h1 class="hero-title">The Brick Archive</h1>
     </section>
 
-    <section class="feature reverse">
-        <img src="images/4635.avif" alt="LEGO recommendations">
+    <main>
+      <section class="feature">
+        <a href="explore.html"
+          ><img src="images/lego_set.jpg" alt="LEGO sets"
+        /></a>
         <div class="feature-text">
-            <h2>Recommendations</h2>
-            <p>
-                Our recommendation tools suggest sets based on your interests
-                or favorite themes to help you discover new builds.
-            </p>
+          <h2><a href="explore.html">Explore LEGO Sets</a></h2>
+          <p>
+            Dive into the world of LEGO with detailed information from classic
+            themes to the latest releases. Discover new sets and expand your
+            collection.
+          </p>
         </div>
-    </section>
+      </section>
 
-    <section class="feature">
-        <img src="images/lego_build.png" alt="LEGO building inspiration">
+      <section class="feature reverse">
+        <img src="images/4635.avif" alt="LEGO recommendations" />
         <div class="feature-text">
-            <h2>Connect and Learn</h2>
-            <p>
-                Learn building tips, discover creative builds, and stay updated
-                on the latest LEGO news and releases.
-            </p>
+          <h2>Recommendations</h2>
+          <p>
+            Our recommendation tools suggest sets based on your interests or
+            favorite themes to help you discover new builds.
+          </p>
         </div>
-    </section>
+      </section>
 
-</main>
+      <section class="feature">
+        <img src="images/lego_build.png" alt="LEGO building inspiration" />
+        <div class="feature-text">
+          <h2>Connect and Learn</h2>
+          <p>
+            Learn building tips, discover creative builds, and stay updated on
+            the latest LEGO news and releases.
+          </p>
+        </div>
+      </section>
+    </main>
 
+    <footer>
+      <img
+        src="images/brick_logo.png"
+        alt="Brick Archive logo"
+        class="footer_logo"
+      />
 
-<footer>
+      <p>&copy; 2026 The Brick Archive</p>
 
-    <img src="images/brick_logo.png" alt="Brick Archive logo" class="footer_logo">
-
-    <p>&copy; 2026 The Brick Archive</p>
-
-    <nav class="footer-nav">
+      <nav class="footer-nav">
         <a href="index.html">Home</a>
         <a href="explore.html">LEGO Sets</a>
         <a href="collection.html">My Collection</a>
-    </nav>
+      </nav>
 
-    <div class="social">
-        <a href="#"><img src="images/facebook.png" alt="Facebook"></a>
-        <a href="#"><img src="images/twitter.png" alt="Twitter"></a>
-        <a href="#"><img src="images/instagram.png" alt="Instagram"></a>
-    </div>
+      <div class="social">
+        <a href="#"><img src="images/facebook.png" alt="Facebook" /></a>
+        <a href="#"><img src="images/twitter.png" alt="Twitter" /></a>
+        <a href="#"><img src="images/instagram.png" alt="Instagram" /></a>
+      </div>
+    </footer>
 
-</footer>
-
-<script src="scripts/menu.js"></script>
-
-</body>
+    <script src="scripts/menu.js"></script>
+  </body>
 </html>

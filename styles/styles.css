@@ -938,10 +938,10 @@ footer {
   }
 
   .toast {
-  bottom: 1.5rem;
-  right: 1.5rem;
-  left: auto;
-  max-width: 350px;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    left: auto;
+    max-width: 350px;
   }
 }
 
