@@ -355,12 +355,11 @@ function displayPagination(totalResults, focusButton = null) {
     const pageSize = 18;
     const totalPages = Math.ceil(totalResults / pageSize);
 
+    paginationContainer.replaceChildren();
+
     if (totalPages <= 1) {
-        paginationContainer.replaceChildren();
         return;
     }
-
-    paginationContainer.replaceChildren();
 
     const previousButton = document.createElement("button");
     previousButton.type = "button";
