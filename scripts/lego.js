@@ -309,7 +309,8 @@ function displayApiSets(sets) {
                     setNumber: set.setNumber,
                     name: set.name,
                     theme: themeName,
-                    imageUrl: set.image
+                    imageUrl: set.image,
+                    quantity: 1
                 };
 
                 addToCollection(selectedSet);
