@@ -1,5 +1,6 @@
 import { addToCollection, findSetInCollection } from "./collectionStorage.js";
 import { showToast } from "./notification.js";
+import { setImageWithFallback } from "./imageUtils.js";
 
 // Retrieve the LEGO set number from the page URL
 const params = new URLSearchParams(window.location.search);
@@ -56,18 +57,11 @@ async function getSetDetails(setNumber) {
         infoContainer.appendChild(setName); 
 
         // LEGO SET IMAGE
-        const setImage = document.createElement("img"); // Create the LEGO set image
-        setImage.src = data.set_img_url || "images/lego-placeholder.svg";
-        setImage.alt = data.set_img_url
-            ? data.name
-            : "LEGO set image unavailable";
+        const setImage = document.createElement("img");
 
-        setImage.addEventListener("error", function() {
-            setImage.src = "images/lego-placeholder.svg";
-            setImage.alt = "LEGO set image unavailable";
-        }, { once: true });
-        
-        setImage.classList.add("set-image"); // Add a CSS class for styling 
+        setImageWithFallback(setImage, data.set_img_url, data.name);
+
+        setImage.classList.add("set-image");
         imageContainer.appendChild(setImage); 
 
         // LEGO SET NUMBER
