@@ -27,7 +27,7 @@ function restoreCollectionFocus(setNumber, buttonSelector) {
 }
 
 function displayCollection() {
-    collectionList.innerHTML = "";
+    collectionList.replaceChildren();
 
     if (myCollection.length === 0) {
         const emptyCollection = document.createElement("h3");
