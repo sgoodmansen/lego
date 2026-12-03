@@ -83,7 +83,9 @@ function displayCollection() {
                 
                     myCollection = getCollection();
 
-                    const updatedSet = findSetInCollection(set.setNumber);
+                    const updatedSet = myCollection.find(function(item) {
+                        return String(item.setNumber) === String(set.setNumber);
+                    });
 
                     displayCollection();
 
