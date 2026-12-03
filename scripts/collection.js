@@ -1,7 +1,12 @@
+// ========================================
+// Module imports
+// ========================================
 import { getCollection, saveCollection, addToCollection, findSetInCollection } from "./collectionStorage.js";
 import { showToast } from "./notification.js";
 
-// Store the visitor's LEGO collection.
+// ========================================
+// Collection state and DOM references
+// ========================================
 let myCollection = [];
 
 const collectionList = document.querySelector("#collection-list");
@@ -12,6 +17,9 @@ const removeDialog = document.querySelector("#remove-set-dialog");
 const cancelRemoveButton = document.querySelector("#cancel-remove-btn");
 const confirmRemoveButton = document.querySelector("#confirm-remove-btn");
 
+// ========================================
+// Keyboard focus management
+// ========================================
 function restoreCollectionFocus(setNumber, buttonSelector) {
     const card = collectionList.querySelector(
         `[data-set-number="${CSS.escape(String(setNumber))}"]`
@@ -26,6 +34,9 @@ function restoreCollectionFocus(setNumber, buttonSelector) {
     return button;
 }
 
+// ========================================
+// Collection rendering
+// ========================================
 function displayCollection() {
     collectionList.replaceChildren();
 
@@ -181,6 +192,9 @@ function displayCollection() {
     })
 }
 
+// ========================================
+// Manual entry form
+// ========================================
 const showAddSetFormButton = document.querySelector("#show-add-set-form-btn");
 const cancelSetButton = document.querySelector("#cancel-set-btn");
 const addSetForm = document.querySelector("#add-set-form");
@@ -196,7 +210,7 @@ cancelSetButton.addEventListener("click", function() {
     showAddSetFormButton.focus();
 });
 
-
+// Form validation
 const setNumberInput = document.querySelector("#set-number");
 const setNameInput = document.querySelector("#set-name");
 const setThemeInput = document.querySelector("#set-theme");
@@ -214,6 +228,7 @@ setThemeInput.addEventListener("input", function() {
     setThemeInput.setCustomValidity("");
 });
 
+// Manual set submission
 addSetForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -293,6 +308,9 @@ addSetForm.addEventListener("submit", function(event) {
     }
 });
 
+// ========================================
+// Remove set confirmation dialog
+// ========================================
 cancelRemoveButton.addEventListener("click", function() {
     removeDialog.close();
 })
@@ -377,7 +395,9 @@ removeDialog.addEventListener("close", function() {
     setToRemove = null;
 });
 
-// Initialize the collection when the page loads.
+// ========================================
+// Collection initialization
+// ========================================
 function initializeCollection() {
     try {
         myCollection = getCollection();
