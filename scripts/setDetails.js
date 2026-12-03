@@ -154,7 +154,8 @@ async function getSetDetails(setNumber) {
                     setNumber: data.set_num,
                     name: data.name,
                     theme: data.theme_name,
-                    imageUrl: data.set_img_url
+                    imageUrl: data.set_img_url,
+                    quantity: 1
                 };
 
                 addToCollection(selectedSet);
