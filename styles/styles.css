@@ -540,7 +540,7 @@ a:hover {
   cursor: pointer;
 }
 
-.add-collection-btn:hover {
+.add-collection-btn:hover:not(:disabled) {
   background-color: #003f73;
 }
 
