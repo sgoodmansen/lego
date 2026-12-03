@@ -376,7 +376,6 @@ removeDialog.addEventListener("close", function() {
 // Initialize the collection when the page loads.
 function initializeCollection() {
     try {
-        throw new Error("Simulated collection loading failure");
         myCollection = getCollection();
         displayCollection();
     } catch (error) {
