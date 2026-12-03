@@ -1,9 +1,8 @@
 import { getCollection, saveCollection, addToCollection, findSetInCollection } from "./collectionStorage.js";
 import { showToast } from "./notification.js";
 
-// Retrieve the visitor's saved LEGO collection.
-// if no collection exists, start with an empty array
-let myCollection = getCollection();
+// Store the visitor's LEGO collection.
+let myCollection = [];
 
 const collectionList = document.querySelector("#collection-list");
 
@@ -179,8 +178,6 @@ function displayCollection() {
         
     })
 }
-
-displayCollection();
 
 const showAddSetFormButton = document.querySelector("#show-add-set-form-btn");
 const cancelSetButton = document.querySelector("#cancel-set-btn");
@@ -375,3 +372,31 @@ confirmRemoveButton.addEventListener("click", function() {
 removeDialog.addEventListener("close", function() {
     setToRemove = null;
 });
+
+// Initialize the collection when the page loads.
+function initializeCollection() {
+    try {
+        myCollection = getCollection();
+        displayCollection();
+    } catch (error) {
+        console.error("Unable to load LEGO collection:", error);
+
+        collectionList.replaceChildren();
+
+        const errorMessage = document.createElement("p");
+        errorMessage.textContent =
+            "Unable to load your LEGO collection. Your saved data has not been changed.";
+
+        collectionList.appendChild(errorMessage);
+
+        showAddSetFormButton.disabled = true;
+        addSetForm.hidden = true;
+
+        showToast(
+            "Unable to load your LEGO collection.",
+            "error"
+        );
+    }
+}
+
+initializeCollection();
