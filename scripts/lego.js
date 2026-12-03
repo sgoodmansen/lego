@@ -61,18 +61,16 @@ clearButton.addEventListener("click", () => {
 
 function searchSets() {
     const query = searchInput.value.trim();
-    
-    console.log("Searching Rebrickable for: ", query);
 
     if (query === "") {
-        searchInput.setCustomValidity (
+        searchInput.setCustomValidity(
             "Please enter a LEGO set name or number."
         );
-        searchInput.reportValidity();  //displays the validation message to the user
+        searchInput.reportValidity();
         return;
     }
 
-    searchInput.setCustomValidity("");  //clears the custom error message when input is valid
+    searchInput.setCustomValidity("");
     loadLegoSets(query);
 }
 
