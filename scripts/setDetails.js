@@ -57,8 +57,16 @@ async function getSetDetails(setNumber) {
 
         // LEGO SET IMAGE
         const setImage = document.createElement("img"); // Create the LEGO set image
-        setImage.src = data.set_img_url; // Set the image source
-        setImage.alt = data.name; // Provide alternative text for accessibility
+        setImage.src = data.set_img_url || "images/lego-placeholder.svg";
+        setImage.alt = data.set_img_url
+            ? data.name
+            : "LEGO set image unavailable";
+
+        setImage.addEventListener("error", function() {
+            setImage.src = "images/lego-placeholder.svg";
+            setImage.alt = "LEGO set image unavailable";
+        }, { once: true });
+        
         setImage.classList.add("set-image"); // Add a CSS class for styling 
         imageContainer.appendChild(setImage); 
 
