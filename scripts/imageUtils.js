@@ -11,7 +11,7 @@ const placeholderImage = "images/lego-placeholder.svg";
 const placeholderAlt = "LEGO set image unavailable";
 
 export function getThumbnailUrl(imageUrl, size = 400) {
-    if (!imageUrl) {
+    if (typeof imageUrl !== "string" || !imageUrl) {
         return imageUrl;
     }
 
@@ -25,8 +25,15 @@ export function getThumbnailUrl(imageUrl, size = 400) {
         return imageUrl;
     }
 
+    if (![180, 300, 400, 600].includes(size)) {
+        return imageUrl;
+    }
+
+    const url = new URL(imageUrl);
+
     return (
-        imageUrl.replace(originalPrefix, thumbnailPrefix) +
+        thumbnailPrefix +
+        url.pathname.replace("/media/sets/", "") +
         `/${size}x${size}p.jpg`
     );
 }
