@@ -58,8 +58,9 @@ async function getSetDetails(setNumber) {
     infoContainer.appendChild(setName);
 
     // LEGO SET IMAGE
-    // LEGO SET IMAGE
     const setImage = document.createElement("img");
+
+    setImage.fetchPriority = "high";
 
     setImageWithFallback(setImage, data.set_img_url, data.name, 600);
 
