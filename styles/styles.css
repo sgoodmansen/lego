@@ -1,3 +1,23 @@
+/* Self-hosted fonts */
+
+@font-face {
+  font-family: "Roboto Flex";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../fonts/roboto-flex-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Story Script";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/story-script-latin.woff2") format("woff2");
+}
+
+
 /* GLOBAL */
 * {
   box-sizing: border-box;
@@ -22,7 +42,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Story Script";
+  font-family: "Story Script", cursive, sans-serif;
 }
 
 [hidden] {
