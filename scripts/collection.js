@@ -67,15 +67,10 @@ function displayCollection() {
     cardImage.loading = index === 0 ? "eager" : "lazy";
 
     if (index === 0) {
-        cardImage.fetchPriority = "high";
+      cardImage.fetchPriority = "high";
     }
 
-    setImageWithFallback(
-        cardImage,
-        set.imageUrl,
-        `LEGO set: ${set.name}`,
-        400
-    );
+    setImageWithFallback(cardImage, set.imageUrl, `LEGO set: ${set.name}`, 400);
 
     const cardName = document.createElement("h3");
     const nameLink = document.createElement("a");
