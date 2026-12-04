@@ -10,6 +10,27 @@
 const placeholderImage = "images/lego-placeholder.svg";
 const placeholderAlt = "LEGO set image unavailable";
 
+export function getThumbnailUrl(imageUrl, size = 400) {
+    if (!imageUrl) {
+        return imageUrl;
+    }
+
+    const originalPrefix =
+        "https://cdn.rebrickable.com/media/sets/";
+
+    const thumbnailPrefix =
+        "https://cdn.rebrickable.com/media/thumbs/sets/";
+
+    if (!imageUrl.startsWith(originalPrefix)) {
+        return imageUrl;
+    }
+
+    return (
+        imageUrl.replace(originalPrefix, thumbnailPrefix) +
+        `/${size}x${size}p.jpg`
+    );
+}
+
 export function setImageWithFallback(imageElement, imageUrl, altText) {
   imageElement.addEventListener(
     "error",
