@@ -250,7 +250,7 @@ function displayApiSets(sets) {
       image.fetchPriority = "high";
     }
 
-    setImageWithFallback(image, set.image, set.name);
+    setImageWithFallback(image, set.image, set.name, 400);
 
     const imageLink = document.createElement("a");
     imageLink.href = `set-details.html?set=${encodeURIComponent(set.setNumber)}`;
