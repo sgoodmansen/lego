@@ -4,7 +4,7 @@
 export function getCollection() {
   const savedCollection = localStorage.getItem("legoCollection");
 
-  if (saveCollection === null) {
+  if (savedCollection === null) {
     return [];
   }
 
