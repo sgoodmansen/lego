@@ -64,7 +64,7 @@ function displayCollection() {
     const cardImage = document.createElement("img");
     cardImage.classList.add("collection-image");
 
-    setImageWithFallback(cardImage, set.imageUrl, `LEGO set: ${set.name}`);
+    setImageWithFallback(cardImage, set.imageUrl, `LEGO set: ${set.name}`, 400);
 
     const cardName = document.createElement("h3");
     const nameLink = document.createElement("a");
