@@ -64,6 +64,8 @@ function displayCollection() {
     const cardImage = document.createElement("img");
     cardImage.classList.add("collection-image");
 
+    cardImage.loading = index === 0 ? "eager" : "lazy";
+
     if (index === 0) {
         cardImage.fetchPriority = "high";
     }
