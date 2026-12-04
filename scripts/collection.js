@@ -423,6 +423,8 @@ function initializeCollection() {
     addSetForm.hidden = true;
 
     showToast("Unable to load your LEGO collection.", "error");
+  } finally {
+    document.querySelector("footer").hidden = false;
   }
 }
 

@@ -756,6 +756,10 @@ footer {
   height: auto;
 }
 
+footer[hidden] {
+  display: none;
+}
+
 .social img {
   width: 30px;
 }
