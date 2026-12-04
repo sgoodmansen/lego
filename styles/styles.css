@@ -509,6 +509,7 @@ a:hover {
 
 #set-details-container {
   margin: 1.5rem 0;
+  min-height: 750px;
 }
 
 #set-details-container p {
@@ -934,6 +935,10 @@ html.collection-initializing footer {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
     align-items: start;
+  }
+
+  #set-details-container {
+    min-height: 500px;
   }
 
   /* Rebrickable search layout for larger screens */
