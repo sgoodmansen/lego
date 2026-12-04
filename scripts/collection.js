@@ -402,7 +402,7 @@ removeDialog.addEventListener("close", function () {
 function initializeCollection() {
   try {
     myCollection = getCollection();
-    displayCollection();
+    // displayCollection();
   } catch (error) {
     console.error("Unable to load LEGO collection:", error);
 
