@@ -38,16 +38,41 @@ export function getThumbnailUrl(imageUrl, size = 400) {
     );
 }
 
-export function setImageWithFallback(imageElement, imageUrl, altText) {
-  imageElement.addEventListener(
-    "error",
-    function () {
-      imageElement.alt = placeholderAlt;
-      imageElement.src = placeholderImage;
-    },
-    { once: true },
-  );
+export function setImageWithFallback(
+    imageElement,
+    imageUrl,
+    altText,
+    thumbnailSize = null
+) {
+    const originalUrl =
+        typeof imageUrl === "string" && imageUrl.trim()
+            ? imageUrl
+            : null;
 
-  imageElement.alt = imageUrl ? altText : placeholderAlt;
-  imageElement.src = imageUrl || placeholderImage;
+    const preferredUrl = thumbnailSize
+        ? getThumbnailUrl(originalUrl, thumbnailSize)
+        : originalUrl;
+
+    imageElement.onerror = function () {
+        if (originalUrl && preferredUrl !== originalUrl) {
+            imageElement.onerror = function () {
+                imageElement.onerror = null;
+                imageElement.alt = placeholderAlt;
+                imageElement.src = placeholderImage;
+            };
+
+            imageElement.src = originalUrl;
+        } else {
+            imageElement.onerror = null;
+            imageElement.alt = placeholderAlt;
+            imageElement.src = placeholderImage;
+        }
+    };
+
+    imageElement.alt = originalUrl ? altText : placeholderAlt;
+    imageElement.src = preferredUrl || placeholderImage;
+
+    if (!originalUrl) {
+        imageElement.onerror = null;
+    }
 }
