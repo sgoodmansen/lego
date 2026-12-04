@@ -53,6 +53,8 @@ function displayCollection() {
     return;
   }
 
+  const fragment = document.createDocumentFragment();
+
   myCollection.forEach(function (set) {
     const card = document.createElement("article");
 
@@ -190,8 +192,11 @@ function displayCollection() {
 
     card.appendChild(buttonContainer);
 
-    collectionList.appendChild(card);
+    // collectionList.appendChild(card);
+    fragment.appendChild(card);
   });
+
+  collectionList.appendChild(fragment);
 }
 
 // ========================================
