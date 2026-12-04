@@ -21,13 +21,6 @@ if (!setNumber) {
   getSetDetails(setNumber);
 }
 
-if (!setNumber || !setNumber.trim()) {
-  detailsContainer.textContent =
-    "No LEGO set was selected. Please return to Explore and choose a set.";
-} else {
-  getSetDetails(setNumber.trim());
-}
-
 // ========================================
 // Retrieve and display LEGO set details
 // ========================================
