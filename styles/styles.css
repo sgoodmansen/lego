@@ -756,7 +756,7 @@ footer {
   height: auto;
 }
 
-footer[hidden] {
+html.collection-initializing footer {
   display: none;
 }
 

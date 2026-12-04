@@ -424,7 +424,7 @@ function initializeCollection() {
 
     showToast("Unable to load your LEGO collection.", "error");
   } finally {
-    document.querySelector("footer").hidden = false;
+    document.documentElement.classList.remove("collection-initializing");
   }
 }
 

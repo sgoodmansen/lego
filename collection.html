@@ -49,6 +49,14 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="styles/styles.css" />
 
+    <script>
+      document.documentElement.classList.add("collection-initializing");
+
+      window.addEventListener("load", function () {
+        document.documentElement.classList.remove("collection-initializing");
+      }, { once: true });
+    </script>
+
     <script src="scripts/menu.js" defer></script>
     <script src="scripts/collection.js" type="module"></script>
   </head>
@@ -117,7 +125,7 @@
       </section>
     </main>
 
-    <footer hidden>
+    <footer>
       <img
         src="images/brick_logo.webp"
         alt="Brick Archive logo"
