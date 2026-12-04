@@ -55,7 +55,7 @@ function displayCollection() {
 
   const fragment = document.createDocumentFragment();
 
-  myCollection.forEach(function (set) {
+  myCollection.forEach(function (set, index) {
     const card = document.createElement("article");
 
     card.classList.add("collection-card");
@@ -64,7 +64,16 @@ function displayCollection() {
     const cardImage = document.createElement("img");
     cardImage.classList.add("collection-image");
 
-    setImageWithFallback(cardImage, set.imageUrl, `LEGO set: ${set.name}`, 400);
+    if (index === 0) {
+        cardImage.fetchPriority = "high";
+    }
+
+    setImageWithFallback(
+        cardImage,
+        set.imageUrl,
+        `LEGO set: ${set.name}`,
+        400
+    );
 
     const cardName = document.createElement("h3");
     const nameLink = document.createElement("a");
