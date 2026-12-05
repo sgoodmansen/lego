@@ -277,8 +277,9 @@ a:hover {
   justify-content: center;
   align-self: flex-start;
   padding: 0.35rem 0.85rem;
+  margin-bottom: 0.5rem;
   border-radius: 20px;
-  background-color: #243e63;
+  background-color: #0058a0;
   color: white;
   font-size: 0.85rem;
   font-weight: 600;
@@ -286,12 +287,12 @@ a:hover {
 }
 
 .view-details-link:hover {
-  background-color: #172b46;
+  background-color: #003f73;
   color: white;
 }
 
 .view-details-link:focus-visible {
-  outline: 3px solid #243e63;
+  outline: 3px solid #005fcc;
   outline-offset: 3px;
 }
 
