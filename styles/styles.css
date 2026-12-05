@@ -49,7 +49,7 @@ h6 {
 }
 
 /* Position Netlify badge in the bottom-left corner */
-#netlify-badge {
+#nl-badge-frame {
   left: 16px !important;
   right: auto !important;
   bottom: 16px !important;
