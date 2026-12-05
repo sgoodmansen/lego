@@ -252,16 +252,18 @@ function displayApiSets(sets) {
 
     setImageWithFallback(image, set.image, set.name, 400);
 
-    const imageLink = document.createElement("a");
-    imageLink.href = `set-details.html?set=${encodeURIComponent(set.setNumber)}`;
-    imageLink.appendChild(image);
+      const detailsUrl = `set-details.html?set=${encodeURIComponent(set.setNumber)}`;
 
-    const name = document.createElement("h2");
-    const detailsLink = document.createElement("a");
-    detailsLink.href = `set-details.html?set=${encodeURIComponent(set.setNumber)}`;
-    detailsLink.textContent = set.name;
+      const imageLink = document.createElement("a");
+      imageLink.href = detailsUrl;
+      imageLink.appendChild(image);
 
-    name.appendChild(detailsLink);
+      const name = document.createElement("h2");
+      const detailsLink = document.createElement("a");
+      detailsLink.href = detailsUrl;
+      detailsLink.textContent = set.name;
+
+      name.appendChild(detailsLink);
 
     const number = document.createElement("p");
     number.textContent = `Set Number: ${set.setNumber}`;
