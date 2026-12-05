@@ -290,7 +290,6 @@ function displayApiSets(sets) {
     cardInfo.appendChild(detailsBadge);
     cardInfo.appendChild(number);
     cardInfo.appendChild(pieces);
-    
 
     if (existingSet) {
       cardInfo.appendChild(collectionStatus);
