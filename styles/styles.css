@@ -48,6 +48,13 @@ h6 {
   display: none !important;
 }
 
+/* Position Netlify badge in the bottom-left corner */
+#nl-badge-frame {
+  left: 16px !important;
+  right: auto !important;
+  bottom: 16px !important;
+}
+
 /* ACCESSIBILITY UTILITIES */
 .visually-hidden {
   position: absolute;
