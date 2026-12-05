@@ -270,6 +270,31 @@ a:hover {
   cursor: not-allowed;
 }
 
+/* View Details badge link */
+.view-details-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  background-color: #243e63;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.view-details-link:hover {
+  background-color: #172b46;
+  color: white;
+}
+
+.view-details-link:focus-visible {
+  outline: 3px solid #243e63;
+  outline-offset: 3px;
+}
+
 /* SEARCH SETS */
 .search {
   display: flex;
@@ -658,6 +683,16 @@ a:hover {
   height: 200px;
   object-fit: contain;
   margin-bottom: 1rem;
+}
+
+.collection-image-link {
+  display: block;
+  width: 100%;
+}
+
+.collection-image-link:focus-visible {
+  outline: 3px solid #243e63;
+  outline-offset: 3px;
 }
 
 .collection-actions {

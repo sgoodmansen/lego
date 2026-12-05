@@ -72,12 +72,26 @@ function displayCollection() {
 
     setImageWithFallback(cardImage, set.imageUrl, `LEGO set: ${set.name}`, 400);
 
+    const detailsUrl = `set-details.html?set=${encodeURIComponent(set.setNumber)}`;
+
+    const imageLink = document.createElement("a");
+    imageLink.href = detailsUrl;
+    imageLink.classList.add("collection-image-link");
+    imageLink.setAttribute("aria-label", `View details for ${set.name}`);
+    imageLink.appendChild(cardImage);
+
     const cardName = document.createElement("h3");
     const nameLink = document.createElement("a");
-    nameLink.href = `set-details.html?set=${encodeURIComponent(set.setNumber)}`;
+    nameLink.href = detailsUrl;
     nameLink.textContent = set.name;
 
     cardName.appendChild(nameLink);
+
+    const detailsBadge = document.createElement("a");
+    detailsBadge.href = detailsUrl;
+    detailsBadge.classList.add("view-details-link");
+    detailsBadge.textContent = "View Details";
+    detailsBadge.setAttribute("aria-label", `View details for ${set.name}`);
 
     const cardNumber = document.createElement("p");
     cardNumber.textContent = `Set Number: ${set.setNumber}`;
@@ -185,8 +199,9 @@ function displayCollection() {
       }
     });
 
-    card.appendChild(cardImage);
+    card.appendChild(imageLink);
     card.appendChild(cardName);
+    card.appendChild(detailsBadge);
     card.appendChild(cardNumber);
     card.appendChild(cardTheme);
     card.appendChild(cardQuantity);

@@ -252,18 +252,24 @@ function displayApiSets(sets) {
 
     setImageWithFallback(image, set.image, set.name, 400);
 
-      const detailsUrl = `set-details.html?set=${encodeURIComponent(set.setNumber)}`;
+    const detailsUrl = `set-details.html?set=${encodeURIComponent(set.setNumber)}`;
 
-      const imageLink = document.createElement("a");
-      imageLink.href = detailsUrl;
-      imageLink.appendChild(image);
+    const imageLink = document.createElement("a");
+    imageLink.href = detailsUrl;
+    imageLink.appendChild(image);
 
-      const name = document.createElement("h2");
-      const detailsLink = document.createElement("a");
-      detailsLink.href = detailsUrl;
-      detailsLink.textContent = set.name;
+    const name = document.createElement("h2");
+    const detailsLink = document.createElement("a");
+    detailsLink.href = detailsUrl;
+    detailsLink.textContent = set.name;
 
-      name.appendChild(detailsLink);
+    name.appendChild(detailsLink);
+
+    const detailsBadge = document.createElement("a");
+    detailsBadge.href = detailsUrl;
+    detailsBadge.classList.add("view-details-link");
+    detailsBadge.textContent = "View Details";
+    detailsBadge.setAttribute("aria-label", `View details for ${set.name}`);
 
     const number = document.createElement("p");
     number.textContent = `Set Number: ${set.setNumber}`;
@@ -281,8 +287,10 @@ function displayApiSets(sets) {
     card.appendChild(imageLink);
 
     cardInfo.appendChild(name);
+    cardInfo.appendChild(detailsBadge);
     cardInfo.appendChild(number);
     cardInfo.appendChild(pieces);
+    
 
     if (existingSet) {
       cardInfo.appendChild(collectionStatus);
