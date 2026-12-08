@@ -27,7 +27,7 @@ export function saveCollection(collection) {
 function normalizeSetNumber(setNumber) {
   const number = String(setNumber).trim();
 
-  return /-\d+/.test(number) ? number : `${number}-1`;
+  return /^\d+$/.test(number) ? `${number}-1` : number;
 }
 
 export function findSetInCollection(setNumber) {
@@ -63,8 +63,12 @@ export function addToCollection(set) {
       setNumber: set.setNumber,
       name: set.name,
       theme: set.theme,
+      year: set.year ?? null,
+      numParts: set.numParts ?? null,
       imageUrl: set.imageUrl || null,
       quantity: quantityToAdd,
+      source: set.source ?? "legacy",
+      notes: set.notes ?? "",
     };
     collection.push(newSet); //Add newSet to end of the collection array
   }

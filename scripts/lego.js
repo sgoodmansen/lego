@@ -322,8 +322,11 @@ function displayApiSets(sets) {
           setNumber: set.setNumber,
           name: set.name,
           theme: themeName,
+          year: set.year,
+          numParts: set.pieces,
           imageUrl: set.image,
           quantity: 1,
+          source: "rebrickable",
         };
 
         addToCollection(selectedSet);

@@ -296,6 +296,7 @@ addSetForm.addEventListener("submit", function (event) {
     name: setName,
     theme: setTheme,
     quantity: setQuantity,
+    source: "manual",
   };
 
   try {

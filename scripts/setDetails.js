@@ -159,8 +159,11 @@ async function getSetDetails(setNumber) {
           setNumber: data.set_num,
           name: data.name,
           theme: data.theme_name,
+          year: data.year,
+          numParts: data.num_parts,
           imageUrl: data.set_img_url,
           quantity: 1,
+          source: "rebrickable",
         };
 
         addToCollection(selectedSet);
