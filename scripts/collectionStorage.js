@@ -14,7 +14,15 @@ export function getCollection() {
     throw new Error("Stored LEGO collection is not a valid array.");
   }
 
-  return collection;
+  return collection.map(function (set) {
+    return {
+      ...set,
+      year: set.year ?? null,
+      numParts: set.numParts ?? null,
+      source: set.source ?? "legacy",
+      notes: set.notes ?? "",
+    };
+  });
 }
 
 //Save the entire LEGO collection to localStorage
