@@ -233,7 +233,7 @@ showAddSetFormButton.addEventListener("click", function () {
 });
 
 cancelSetButton.addEventListener("click", function () {
-  addSetForm.reset();
+  resetManualSetForm();
   addSetForm.hidden = true;
   showAddSetFormButton.focus();
 });
@@ -242,7 +242,23 @@ cancelSetButton.addEventListener("click", function () {
 const setNumberInput = document.querySelector("#set-number");
 const setNameInput = document.querySelector("#set-name");
 const setThemeInput = document.querySelector("#set-theme");
+const setYearInput = document.querySelector("#set-year");
+const setPiecesInput = document.querySelector("#set-pieces");
 const setQuantityInput = document.querySelector("#set-quantity");
+
+const maxReleaseYear = new Date().getFullYear() + 1;
+setYearInput.max = String(maxReleaseYear);
+
+function resetManualSetForm() {
+  addSetForm.reset();
+
+  setNumberInput.setCustomValidity("");
+  setNameInput.setCustomValidity("");
+  setThemeInput.setCustomValidity("");
+  setYearInput.setCustomValidity("");
+  setPiecesInput.setCustomValidity("");
+  setQuantityInput.setCustomValidity("");
+}
 
 setNumberInput.addEventListener("input", function () {
   setNumberInput.setCustomValidity("");
@@ -256,6 +272,14 @@ setThemeInput.addEventListener("input", function () {
   setThemeInput.setCustomValidity("");
 });
 
+setYearInput.addEventListener("input", function () {
+  setYearInput.setCustomValidity("");
+});
+
+setPiecesInput.addEventListener("input", function () {
+  setPiecesInput.setCustomValidity("");
+});
+
 // Manual set submission
 addSetForm.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -263,6 +287,12 @@ addSetForm.addEventListener("submit", function (event) {
   const setNumber = setNumberInput.value.trim();
   const setName = setNameInput.value.trim();
   const setTheme = setThemeInput.value.trim();
+
+  const setYear = setYearInput.value === "" ? null : Number(setYearInput.value);
+
+  const setPieces =
+    setPiecesInput.value === "" ? null : Number(setPiecesInput.value);
+
   const setQuantity = Number(setQuantityInput.value);
 
   if (setNumber === "") {
@@ -287,6 +317,33 @@ addSetForm.addEventListener("submit", function (event) {
   setNameInput.setCustomValidity("");
   setThemeInput.setCustomValidity("");
 
+  if (
+    setYear !== null &&
+    (!Number.isSafeInteger(setYear) ||
+      setYear < 1932 ||
+      setYear > maxReleaseYear)
+  ) {
+    setYearInput.setCustomValidity(
+      `Please enter a whole year between 1932 and ${maxReleaseYear}.`,
+    );
+    setYearInput.reportValidity();
+    return;
+  }
+
+  if (
+    setPieces !== null &&
+    (!Number.isSafeInteger(setPieces) || setPieces < 0)
+  ) {
+    setPiecesInput.setCustomValidity(
+      "Please enter a valid whole number of pieces greater than or equal to zero.",
+    );
+    setPiecesInput.reportValidity();
+    return;
+  }
+
+  setYearInput.setCustomValidity("");
+  setPiecesInput.setCustomValidity("");
+
   if (!Number.isInteger(setQuantity) || setQuantity < 1) {
     return;
   }
@@ -295,6 +352,8 @@ addSetForm.addEventListener("submit", function (event) {
     setNumber: setNumber,
     name: setName,
     theme: setTheme,
+    year: setYear,
+    numParts: setPieces,
     quantity: setQuantity,
     source: "manual",
   };
@@ -308,7 +367,7 @@ addSetForm.addEventListener("submit", function (event) {
     const updatedSet = findSetInCollection(setNumber);
 
     displayCollection();
-    addSetForm.reset();
+    resetManualSetForm();
     addSetForm.hidden = true;
     showAddSetFormButton.focus();
 
