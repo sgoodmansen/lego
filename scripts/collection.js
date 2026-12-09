@@ -72,7 +72,13 @@ function displayCollection() {
 
     setImageWithFallback(cardImage, set.imageUrl, `LEGO set: ${set.name}`, 400);
 
-    const detailsUrl = `set-details.html?set=${encodeURIComponent(set.setNumber)}`;
+    const detailsParams = new URLSearchParams({
+      set: set.setNumber,
+      source: set.source,
+      from: "collection",
+    });
+
+    const detailsUrl = `set-details.html?${detailsParams.toString()}`;
 
     const imageLink = document.createElement("a");
     imageLink.href = detailsUrl;

@@ -562,6 +562,21 @@ a:hover {
   gap: 0.75rem;
 }
 
+.set-source-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.catalog-fallback-message {
+  font-size: 0.875rem;
+  color: #555;
+  background-color: #f5f5f5;
+  border-left: 3px solid #0058a0;
+  padding: 0.75rem;
+  border-radius: 4px;
+}
+
 .back-to-explore {
   display: inline-block;
   margin-top: 0.5rem;
