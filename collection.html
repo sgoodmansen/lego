@@ -84,69 +84,25 @@
 
         <p>Keep track of your LEGO sets and manage your personal collection.</p>
 
-        <div class="collection-actions">
-          <a href="explore.html" class="button"> Browse LEGO Sets </a>
+        <div class="collection-overview">
+          <div class="collection-summary">
+            <div class="collection-stat">
+              <span id="unique-set-count" class="stat-value">0</span>
+              <span class="stat-label">Unique Sets</span>
+            </div>
 
-          <button type="button" id="show-add-set-form-btn">Add a Set</button>
+            <div class="collection-stat">
+              <span id="total-set-count" class="stat-value">0</span>
+              <span class="stat-label">Total Sets Owned</span>
+            </div>
+          </div>
+
+          <div class="collection-page-actions">
+            <a href="explore.html" class="button">Browse LEGO Sets</a>
+
+            <button type="button" id="show-add-set-form-btn">Add a Set</button>
+          </div>
         </div>
-
-        <form id="add-set-form" hidden>
-          <h2>Add a LEGO set</h2>
-
-          <div>
-            <label for="set-number">Set Number</label>
-            <input type="text" id="set-number" name="setNumber" required />
-          </div>
-
-          <div>
-            <label for="set-name">Set Name</label>
-            <input type="text" id="set-name" name="setName" required />
-          </div>
-
-          <div>
-            <label for="set-theme">Theme</label>
-            <input type="text" id="set-theme" name="setTheme" required />
-          </div>
-
-          <div>
-            <label for="set-year">Release Year (optional)</label>
-            <input
-              type="number"
-              id="set-year"
-              name="setYear"
-              min="1932"
-              step="1"
-            />
-          </div>
-
-          <div>
-            <label for="set-pieces">Number of Pieces (optional)</label>
-            <input
-              type="number"
-              id="set-pieces"
-              name="setPieces"
-              min="0"
-              step="1"
-            />
-          </div>
-
-          <div>
-            <label for="set-quantity">Quantity</label>
-            <input
-              type="number"
-              id="set-quantity"
-              name="setQuantity"
-              min="1"
-              value="1"
-              required
-            />
-          </div>
-
-          <div class="form-actions">
-            <button type="submit">Save Set</button>
-            <button type="button" id="cancel-set-btn">Cancel</button>
-          </div>
-        </form>
 
         <h2>My Sets</h2>
 

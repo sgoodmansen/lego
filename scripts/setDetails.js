@@ -1,9 +1,14 @@
 // ========================================
 // Module imports
 // ========================================
-import { addToCollection, findSetInCollection } from "./collectionStorage.js";
+import {
+  addToCollection,
+  findSetInCollection,
+  updateSetInCollection,
+} from "./collectionStorage.js";
 import { showToast } from "./notification.js";
 import { setImageWithFallback } from "./imageUtils.js";
+import { initializeManualSetForm } from "./manualSetForm.js";
 
 // ========================================
 // URL parameters and DOM references
@@ -16,6 +21,10 @@ const fromPage = params.get("from") ?? "explore";
 // Find the container where LEGO set details will appear
 const detailsContainer = document.querySelector("#set-details-container");
 const backLink = document.querySelector("#back-link");
+
+const manualSetForm = initializeManualSetForm({
+  onEdit: handleEditSet,
+});
 
 if (fromPage === "collection") {
   backLink.href = "collection.html";
@@ -168,6 +177,55 @@ async function getLegacySetDetails(setNumber) {
 }
 
 // ========================================
+// Handle editing manually entered LEGO sets
+// ========================================
+function handleEditSet(originalSetNumber, updatedSet) {
+  let editedSet;
+
+  try {
+    editedSet = updateSetInCollection(originalSetNumber, updatedSet);
+  } catch (error) {
+    console.error("Unable to update LEGO set:", error);
+    return false;
+  }
+
+  try {
+    const updatedUrl = new URL(window.location.href);
+    updatedUrl.searchParams.set("set", editedSet.setNumber);
+
+    window.history.replaceState(window.history.state, "", updatedUrl);
+
+    renderSetDetails(editedSet);
+
+    requestAnimationFrame(function () {
+      const editButton = detailsContainer.querySelector(".edit-set-btn");
+
+      editButton?.focus();
+
+      showToast(
+        `${editedSet.name} successfully updated in My Collection.`,
+        "success",
+        editButton ?? backLink,
+      );
+    });
+  } catch (error) {
+    console.error("Unable to refresh LEGO set details:", error);
+
+    requestAnimationFrame(function () {
+      backLink.focus();
+
+      showToast(
+        "Your changes were saved, but the page could not be updated. Return to My Collection to reopen the set.",
+        "error",
+        backLink,
+      );
+    });
+  }
+
+  return true;
+}
+
+// ========================================
 // Render LEGO set details
 // ========================================
 function renderSetDetails(set, fallbackMessage = "", collectionSet = set) {
@@ -290,6 +348,43 @@ function renderSetDetails(set, fallbackMessage = "", collectionSet = set) {
   addButton.textContent = existingSet ? "Add Another" : "Add to My Collection";
   addButton.classList.add("add-collection-btn");
   infoContainer.appendChild(addButton);
+
+  // Create the Edit Set button for manually entered sets
+  if (isManualSet && existingSet?.source === "manual") {
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.textContent = "Edit Set";
+    editButton.classList.add("edit-set-btn");
+
+    editButton.setAttribute("aria-label", `Edit Set: ${existingSet.name}`);
+
+    editButton.addEventListener("click", function () {
+      try {
+        const latestSet = findSetInCollection(collectionSet.setNumber);
+
+        if (!latestSet || latestSet.source !== "manual") {
+          showToast(
+            "This LEGO set is no longer available for editing.",
+            "error",
+            editButton,
+          );
+          return;
+        }
+
+        manualSetForm.openEditModal(latestSet);
+      } catch (error) {
+        console.error("Unable to load LEGO set for editing:", error);
+
+        showToast(
+          "Unable to open this set for editing. Please try again.",
+          "error",
+          editButton,
+        );
+      }
+    });
+
+    infoContainer.appendChild(editButton);
+  }
 
   if (!collectionAvailable) {
     addButton.disabled = true;

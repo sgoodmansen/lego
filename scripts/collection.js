@@ -6,9 +6,11 @@ import {
   saveCollection,
   addToCollection,
   findSetInCollection,
+  updateSetInCollection,
 } from "./collectionStorage.js";
 import { showToast } from "./notification.js";
 import { setImageWithFallback } from "./imageUtils.js";
+import { initializeManualSetForm } from "./manualSetForm.js";
 
 // ========================================
 // Collection state and DOM references
@@ -22,6 +24,9 @@ let setToRemove = null;
 const removeDialog = document.querySelector("#remove-set-dialog");
 const cancelRemoveButton = document.querySelector("#cancel-remove-btn");
 const confirmRemoveButton = document.querySelector("#confirm-remove-btn");
+
+const uniqueSetCount = document.querySelector("#unique-set-count");
+const totalSetCount = document.querySelector("#total-set-count");
 
 // ========================================
 // Keyboard focus management
@@ -40,10 +45,22 @@ function restoreCollectionFocus(setNumber, buttonSelector) {
   return button;
 }
 
+function updateCollectionSummary() {
+  const uniqueSets = myCollection.length;
+
+  const totalSets = myCollection.reduce(function (total, set) {
+    return total + set.quantity;
+  }, 0);
+
+  uniqueSetCount.textContent = uniqueSets.toLocaleString();
+  totalSetCount.textContent = totalSets.toLocaleString();
+}
+
 // ========================================
 // Collection rendering
 // ========================================
 function displayCollection() {
+  updateCollectionSummary();
   collectionList.replaceChildren();
 
   if (myCollection.length === 0) {
@@ -215,6 +232,22 @@ function displayCollection() {
     const buttonContainer = document.createElement("div");
     buttonContainer.classList.add("collection-actions");
     buttonContainer.appendChild(addButton);
+
+    if (set.source === "manual") {
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.textContent = "Edit Set";
+      editButton.classList.add("button", "edit-set-btn");
+      editButton.dataset.setNumber = set.setNumber;
+      editButton.setAttribute("aria-label", `Edit Set: ${set.name}`);
+
+      editButton.addEventListener("click", function () {
+        manualSetForm.openEditModal(set);
+      });
+
+      buttonContainer.appendChild(editButton);
+    }
+
     buttonContainer.appendChild(removeButton);
 
     card.appendChild(buttonContainer);
@@ -230,152 +263,40 @@ function displayCollection() {
 // Manual entry form
 // ========================================
 const showAddSetFormButton = document.querySelector("#show-add-set-form-btn");
-const cancelSetButton = document.querySelector("#cancel-set-btn");
-const addSetForm = document.querySelector("#add-set-form");
+
+const manualSetForm = initializeManualSetForm({
+  onAdd: handleAddSet,
+  onEdit: handleEditSet,
+});
 
 showAddSetFormButton.addEventListener("click", function () {
-  addSetForm.hidden = false;
-  setNumberInput.focus();
+  manualSetForm.openAddModal();
 });
 
-cancelSetButton.addEventListener("click", function () {
-  resetManualSetForm();
-  addSetForm.hidden = true;
-  showAddSetFormButton.focus();
-});
+// Handle adding a manual LEGO set to the collection
+function handleAddSet(newSet) {
+  const setNumber = newSet.setNumber;
+  const setName = newSet.name;
 
-// Form validation
-const setNumberInput = document.querySelector("#set-number");
-const setNameInput = document.querySelector("#set-name");
-const setThemeInput = document.querySelector("#set-theme");
-const setYearInput = document.querySelector("#set-year");
-const setPiecesInput = document.querySelector("#set-pieces");
-const setQuantityInput = document.querySelector("#set-quantity");
+  let existingSet;
 
-const maxReleaseYear = new Date().getFullYear() + 1;
-setYearInput.max = String(maxReleaseYear);
-
-function resetManualSetForm() {
-  addSetForm.reset();
-
-  setNumberInput.setCustomValidity("");
-  setNameInput.setCustomValidity("");
-  setThemeInput.setCustomValidity("");
-  setYearInput.setCustomValidity("");
-  setPiecesInput.setCustomValidity("");
-  setQuantityInput.setCustomValidity("");
-}
-
-setNumberInput.addEventListener("input", function () {
-  setNumberInput.setCustomValidity("");
-});
-
-setNameInput.addEventListener("input", function () {
-  setNameInput.setCustomValidity("");
-});
-
-setThemeInput.addEventListener("input", function () {
-  setThemeInput.setCustomValidity("");
-});
-
-setYearInput.addEventListener("input", function () {
-  setYearInput.setCustomValidity("");
-});
-
-setPiecesInput.addEventListener("input", function () {
-  setPiecesInput.setCustomValidity("");
-});
-
-// Manual set submission
-addSetForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-
-  const setNumber = setNumberInput.value.trim();
-  const setName = setNameInput.value.trim();
-  const setTheme = setThemeInput.value.trim();
-
-  const setYear = setYearInput.value === "" ? null : Number(setYearInput.value);
-
-  const setPieces =
-    setPiecesInput.value === "" ? null : Number(setPiecesInput.value);
-
-  const setQuantity = Number(setQuantityInput.value);
-
-  if (setNumber === "") {
-    setNumberInput.setCustomValidity("Please enter a valid LEGO set number");
-    setNumberInput.reportValidity();
-    return;
-  }
-
-  if (setName === "") {
-    setNameInput.setCustomValidity("Please enter a valid LEGO set name");
-    setNameInput.reportValidity();
-    return;
-  }
-
-  if (setTheme === "") {
-    setThemeInput.setCustomValidity("Please enter a valid LEGO theme");
-    setThemeInput.reportValidity();
-    return;
-  }
-
-  setNumberInput.setCustomValidity("");
-  setNameInput.setCustomValidity("");
-  setThemeInput.setCustomValidity("");
-
-  if (
-    setYear !== null &&
-    (!Number.isSafeInteger(setYear) ||
-      setYear < 1932 ||
-      setYear > maxReleaseYear)
-  ) {
-    setYearInput.setCustomValidity(
-      `Please enter a whole year between 1932 and ${maxReleaseYear}.`,
-    );
-    setYearInput.reportValidity();
-    return;
-  }
-
-  if (
-    setPieces !== null &&
-    (!Number.isSafeInteger(setPieces) || setPieces < 0)
-  ) {
-    setPiecesInput.setCustomValidity(
-      "Please enter a valid whole number of pieces greater than or equal to zero.",
-    );
-    setPiecesInput.reportValidity();
-    return;
-  }
-
-  setYearInput.setCustomValidity("");
-  setPiecesInput.setCustomValidity("");
-
-  if (!Number.isInteger(setQuantity) || setQuantity < 1) {
-    return;
-  }
-
-  const newSet = {
-    setNumber: setNumber,
-    name: setName,
-    theme: setTheme,
-    year: setYear,
-    numParts: setPieces,
-    quantity: setQuantity,
-    source: "manual",
-  };
-
+  // Save the LEGO set
   try {
-    const existingSet = findSetInCollection(setNumber);
+    existingSet = findSetInCollection(setNumber);
 
     addToCollection(newSet);
+  } catch (error) {
+    console.error("Unable to save LEGO set:", error);
+    return false;
+  }
+
+  // Refresh the collection and display notifications
+  try {
     myCollection = getCollection();
 
     const updatedSet = findSetInCollection(setNumber);
 
     displayCollection();
-    resetManualSetForm();
-    addSetForm.hidden = true;
-    showAddSetFormButton.focus();
 
     if (updatedSet) {
       if (!existingSet) {
@@ -393,14 +314,86 @@ addSetForm.addEventListener("submit", function (event) {
       }
     }
   } catch (error) {
-    console.error("Unable to save LEGO set:", error);
+    console.error("Unable to refresh collection:", error);
 
     showToast(
-      `Unable to save ${setName} to My Collection. Please try again.`,
+      `${setName} was saved, but My Collection could not be refreshed. Please reload the page.`,
       "error",
     );
   }
-});
+
+  return true;
+}
+
+function findEditFocusTarget(setNumber) {
+  const editButtons = collectionList.querySelectorAll(".edit-set-btn");
+
+  const matchingButton = Array.from(editButtons).find(function (button) {
+    return button.dataset.setNumber === String(setNumber);
+  });
+
+  return matchingButton ?? showAddSetFormButton;
+}
+
+function handleEditSet(originalSetNumber, updatedSet) {
+  let editedSet;
+
+  try {
+    editedSet = updateSetInCollection(originalSetNumber, updatedSet);
+  } catch (error) {
+    console.error("Unable to update LEGO set:", error);
+    return false;
+  }
+
+  try {
+    myCollection = getCollection();
+    displayCollection();
+
+    const focusTarget = findEditFocusTarget(editedSet.setNumber);
+
+    requestAnimationFrame(function () {
+      try {
+        if (focusTarget?.isConnected && !focusTarget.disabled) {
+          focusTarget.focus();
+        }
+
+        showToast(
+          `${editedSet.name} successfully updated in My Collection.`,
+          "success",
+          focusTarget,
+        );
+      } catch (error) {
+        console.error("Unable to display edit confirmation:", error);
+      }
+    });
+  } catch (error) {
+    console.error("Unable to refresh collection:", error);
+
+    requestAnimationFrame(function () {
+      try {
+        if (
+          showAddSetFormButton?.isConnected &&
+          !showAddSetFormButton.disabled
+        ) {
+          showAddSetFormButton.focus();
+        }
+
+        showToast(
+          `${editedSet.name} was saved, but My Collection could not be refreshed. Please reload the page.`,
+          "error",
+          showAddSetFormButton,
+        );
+      } catch (notificationError) {
+        console.error(
+          "Unable to display collection refresh notification:",
+          notificationError,
+        );
+      }
+    });
+  }
+
+  return true;
+}
 
 // ========================================
 // Remove set confirmation dialog
@@ -507,7 +500,6 @@ function initializeCollection() {
     collectionList.appendChild(errorMessage);
 
     showAddSetFormButton.disabled = true;
-    addSetForm.hidden = true;
 
     showToast("Unable to load your LEGO collection.", "error");
   } finally {

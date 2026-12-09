@@ -277,6 +277,33 @@ a:hover {
   cursor: not-allowed;
 }
 
+.details-info .edit-set-btn {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  margin-top: 10px;
+  background-color: white;
+  color: #0058a0;
+  border: 2px solid #0058a0;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.details-info .edit-set-btn:hover {
+  background-color: #0058a0;
+  color: white;
+}
+
+.details-info .edit-set-btn:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}
+
 /* View Details badge link */
 .view-details-link {
   display: inline-flex;
@@ -597,13 +624,16 @@ a:hover {
 
 /* ADD LEGO SET FORM */
 .add-collection-btn {
+  display: block;
+  width: 100%;
   background-color: #0058a0;
   color: white;
-  border: none;
+  border: 2px solid #0058a0;
   border-radius: 6px;
-  padding: 0.75rem 1.25rem;
+  padding: 10px 16px;
   font: inherit;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: bold;
   cursor: pointer;
 }
 
@@ -675,7 +705,135 @@ a:hover {
   outline-offset: 3px;
 }
 
+#manual-set-dialog {
+  width: calc(100% - 2rem);
+  max-width: 600px;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  border: none;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+#manual-set-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.manual-form-error {
+  grid-column: 1 / -1;
+}
+
+.manual-form-error:not(:empty) {
+  padding: 12px;
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #dc2626;
+  border-left: 4px solid #dc2626;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
 /* COLLECTION CARDS */
+/* COLLECTION OVERVIEW */
+
+.collection-overview {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 1rem 0 1.5rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.collection-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.collection-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.collection-overview .stat-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #0058a0;
+}
+
+.collection-overview .stat-label {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.collection-page-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.collection-page-actions .button,
+.collection-page-actions #show-add-set-form-btn {
+  display: block;
+  padding: 10px 16px;
+  margin: 0;
+  width: 100%;
+  border: 2px solid #0058a0;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.collection-page-actions .button {
+  background-color: white;
+  color: #0058a0;
+}
+
+.collection-page-actions .button:hover {
+  background-color: #0058a0;
+  color: white;
+}
+
+.collection-page-actions #show-add-set-form-btn {
+  background-color: #0058a0;
+  color: white;
+}
+
+.collection-page-actions #show-add-set-form-btn:hover:not(:disabled) {
+  background-color: #004578;
+}
+
+.collection-page-actions #show-add-set-form-btn:disabled {
+  background-color: #ddd;
+  border-color: #ddd;
+  color: #555;
+  cursor: not-allowed;
+}
+
+.collection-page-actions .button:focus-visible,
+.collection-page-actions #show-add-set-form-btn:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}
+
 #collection-list {
   display: grid;
   grid-template-columns: 1fr;
@@ -720,9 +878,9 @@ a:hover {
 
 .collection-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 10px;
-  align-items: center;
+  align-items: stretch;
   margin-top: auto;
 }
 
@@ -736,6 +894,7 @@ a:hover {
   font-size: 1rem;
   font-weight: bold;
   text-decoration: none;
+  cursor: pointer;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
@@ -752,7 +911,6 @@ a:hover {
 }
 
 .remove-set-btn {
-  align-self: flex-start;
   padding: 10px 16px;
   background-color: white;
   color: #bf0f15;
@@ -981,6 +1139,16 @@ html.collection-initializing footer {
 
   #lego-sets {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .collection-page-actions {
+    flex-direction: row;
+  }
+
+  .collection-page-actions .button,
+  .collection-page-actions #show-add-set-form-btn {
+    flex: 1;
+    width: auto;
   }
 
   #collection-list {

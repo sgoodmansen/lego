@@ -83,3 +83,62 @@ export function addToCollection(set) {
 
   saveCollection(collection); //Save collection to localStorage
 }
+
+// Update an existing LEGO set in the saved collection
+export function updateSetInCollection(originalSetNumber, updatedSet) {
+  const collection = getCollection();
+
+  const existingSetIndex = collection.findIndex(function (item) {
+    return (
+      normalizeSetNumber(item.setNumber) ===
+      normalizeSetNumber(originalSetNumber)
+    );
+  });
+
+  if (existingSetIndex === -1) {
+    throw new Error("LEGO set was not found in My Collection.");
+  }
+
+  const existingSet = collection[existingSetIndex];
+
+  if (existingSet.source !== "manual") {
+    throw new Error("Only manually added LEGO sets can be edited.");
+  }
+
+  const duplicateSet = collection.some(function (item, index) {
+    return (
+      index !== existingSetIndex &&
+      normalizeSetNumber(item.setNumber) ===
+        normalizeSetNumber(updatedSet.setNumber)
+    );
+  });
+
+  if (duplicateSet) {
+    throw new Error(
+      "A LEGO set with this set number already exists in My Collection.",
+    );
+  }
+
+  const setNumberChanged =
+    normalizeSetNumber(existingSet.setNumber) !==
+    normalizeSetNumber(updatedSet.setNumber);
+
+  const editedSet = {
+    ...existingSet,
+    setNumber: updatedSet.setNumber,
+    name: updatedSet.name,
+    theme: updatedSet.theme,
+    year: updatedSet.year,
+    numParts: updatedSet.numParts,
+    quantity: updatedSet.quantity,
+    imageUrl: setNumberChanged ? null : existingSet.imageUrl,
+  };
+
+  const updatedCollection = collection.map(function (item, index) {
+    return index === existingSetIndex ? editedSet : item;
+  });
+
+  saveCollection(updatedCollection);
+
+  return editedSet;
+}
