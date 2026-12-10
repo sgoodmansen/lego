@@ -19,9 +19,16 @@
     />
     <meta
       property="og:url"
-      content="https://sgoodmansen.github.io/lego/index.html"
+      content="https://brick-archive.netlify.app/explore.html"
     />
-    <meta property="og:image" content="images/social-preview.png" />
+    <meta
+      property="og:image"
+      content="https://brick-archive.netlify.app/images/social-preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Brick Archive — Your Personal LEGO Collection Manager. Discover LEGO sets, organize your collection, and track the sets you own."
+    />
 
     <!-- X Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -30,7 +37,14 @@
       name="twitter:description"
       content="Search and explore LEGO sets from different themes, years, and piece counts."
     />
-    <meta name="twitter:image" content="images/social-preview.png" />
+    <meta
+      name="twitter:image"
+      content="https://brick-archive.netlify.app/images/social-preview.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Brick Archive — Your Personal LEGO Collection Manager. Discover LEGO sets, organize your collection, and track the sets you own."
+    />
 
     <!-- Icons -->
     <link rel="icon" href="images/favicon-32x32.png" />
@@ -51,7 +65,6 @@
           class="logo"
           width="400"
           height="225"
-          fetchpriority="high"
       /></a>
 
       <button
@@ -59,13 +72,13 @@
         class="menu-toggle"
         id="menu-button"
         aria-label="Toggle navigation menu"
-        aria-controls="main-nav"
         aria-expanded="false"
+        aria-controls="main-nav"
       >
         ☰
       </button>
 
-      <nav id="main-nav" aria-label="Main navigation">
+      <nav id="main-nav">
         <a href="index.html">Home</a>
         <a href="explore.html">LEGO Sets</a>
         <a href="collection.html">My Collection</a>
@@ -129,21 +142,27 @@
         <a href="collection.html">My Collection</a>
       </nav>
 
-      <div class="social">
-        <a href="#"
-          ><img src="images/facebook.png" alt="Facebook" width="64" height="64"
-        /></a>
-        <a href="#"
-          ><img src="images/twitter.png" alt="Twitter" width="64" height="64"
-        /></a>
-        <a href="#"
-          ><img
-            src="images/instagram.png"
-            alt="Instagram"
-            width="64"
-            height="64"
-        /></a>
-      </div>
+      <!--
+        Social media navigation reserved for future integration.
+        Enable when official Brick Archive social media accounts
+        have been established.
+
+        <div class="social">
+          <a href="#"
+            ><img src="images/facebook.png" alt="Facebook" width="64" height="64"
+          /></a>
+          <a href="#"
+            ><img src="images/twitter.png" alt="Twitter" width="64" height="64"
+          /></a>
+          <a href="#"
+            ><img
+              src="images/instagram.png"
+              alt="Instagram"
+              width="64"
+              height="64"
+          /></a>
+        </div>
+      -->
     </footer>
 
     <script src="scripts/menu.js"></script>
