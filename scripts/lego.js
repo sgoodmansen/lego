@@ -19,6 +19,7 @@ const clearButton = document.getElementById("clear-btn");
 // Search configuration
 // ========================================
 const PAGE_SIZE = 18;
+const API_TIMEOUT_MS = 15000;
 
 // ========================================
 // Search state
@@ -108,6 +109,10 @@ async function loadLegoSets(
   currentController = new AbortController();
   const controller = currentController;
 
+  // Combine manual cancellation with automatic timeout protection.
+  const timeoutSignal = AbortSignal.timeout(API_TIMEOUT_MS);
+  const signal = AbortSignal.any([controller.signal, timeoutSignal]);
+
   paginationContainer.replaceChildren();
   legoContainer.classList.add("is-loading");
 
@@ -120,8 +125,15 @@ async function loadLegoSets(
   try {
     const response = await fetch(
       `/.netlify/functions/searchLegoSets?search=${encodeURIComponent(searchTerm)}&page=${page}`,
-      { signal: controller.signal },
+      { signal },
     );
+
+    if (response.status === 504) {
+      throw new DOMException(
+        "Server-side API request timed out.",
+        "TimeoutError",
+      );
+    }
 
     if (!response.ok) {
       throw new Error(`API error: ${response.status}`);
@@ -172,9 +184,14 @@ async function loadLegoSets(
       }
     }
   } catch (error) {
-    if (error.name === "AbortError" || controller !== currentController) {
+    // Ignore intentional cancellations and outdated requests.
+    if (controller.signal.aborted || controller !== currentController) {
       return;
     }
+
+    // Identify browser-side or server-side timeouts.
+    const isTimeout = timeoutSignal.aborted || error.name === "TimeoutError";
+
     loadingStatus.replaceChildren();
 
     console.error("Unable to load LEGO sets:", error);
@@ -182,7 +199,10 @@ async function loadLegoSets(
     legoContainer.replaceChildren();
 
     const errorMessage = document.createElement("p");
-    errorMessage.textContent = "Unable to load LEGO sets. Please try again.";
+
+    errorMessage.textContent = isTimeout
+      ? "LEGO set search timed out. Please try again."
+      : "Unable to load LEGO sets. Please try again.";
 
     errorMessage.setAttribute("role", "alert");
 
@@ -197,17 +217,38 @@ async function loadLegoSets(
 
 // Retrieve LEGO set theme information
 async function getThemeName(setNumber) {
-  const response = await fetch(
-    `/.netlify/functions/getLegoSet?set=${encodeURIComponent(setNumber)}`,
-  );
+  const timeoutSignal = AbortSignal.timeout(API_TIMEOUT_MS);
 
-  if (!response.ok) {
-    throw new Error(`Unable to retrieve set: ${setNumber}`);
+  try {
+    const response = await fetch(
+      `/.netlify/functions/getLegoSet?set=${encodeURIComponent(setNumber)}`,
+      { signal: timeoutSignal },
+    );
+
+    if (response.status === 504) {
+      throw new DOMException(
+        "Server-side API request timed out.",
+        "TimeoutError",
+      );
+    }
+
+    if (!response.ok) {
+      throw new Error(`Unable to retrieve set: ${setNumber}`);
+    }
+
+    const data = await response.json();
+
+    return data.theme_name;
+  } catch (error) {
+    if (timeoutSignal.aborted) {
+      throw new DOMException(
+        "Theme information request timed out.",
+        "TimeoutError",
+      );
+    }
+
+    throw error;
   }
-
-  const data = await response.json();
-
-  return data.theme_name;
 }
 
 // Render search results and empty states
@@ -396,11 +437,13 @@ function displayApiSets(sets) {
         addButton.textContent = originalButtonText;
 
         console.error("Unable to add LEGO set: ", error);
-        showToast(
-          "Unable to add this set right now. Please try again.",
-          "error",
-          addButton,
-        );
+
+        const errorMessage =
+          error.name === "TimeoutError"
+            ? "Unable to add this set. The request timed out. Please try again."
+            : "Unable to add this set right now. Please try again.";
+
+        showToast(errorMessage, "error", addButton);
       } finally {
         addButton.disabled = false;
       }

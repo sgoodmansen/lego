@@ -1,3 +1,5 @@
+const API_TIMEOUT_MS = 15000;
+
 // ========================================
 // Module imports
 // ========================================
@@ -48,37 +50,56 @@ if (!setNumber) {
 // Retrieve standardized catalog set information
 // ========================================
 async function fetchCatalogSet(setNumber) {
-  const response = await fetch(
-    `/.netlify/functions/getLegoSet?set=${encodeURIComponent(setNumber)}`,
-  );
+  const timeoutSignal = AbortSignal.timeout(API_TIMEOUT_MS);
 
-  if (!response.ok) {
-    const error = new Error("Unable to retrieve LEGO set details.");
+  try {
+    const response = await fetch(
+      `/.netlify/functions/getLegoSet?set=${encodeURIComponent(setNumber)}`,
+      { signal: timeoutSignal },
+    );
 
-    error.code = "CATALOG_UNAVAILABLE";
+    if (!response.ok) {
+      const error = new Error("Unable to retrieve LEGO set details.");
 
-    if (response.status === 404) {
-      const errorData = await response.json().catch(() => null);
+      error.code = "CATALOG_UNAVAILABLE";
 
-      if (errorData?.error === "LEGO set not found") {
-        error.code = "SET_NOT_FOUND";
+      if (response.status === 504) {
+        error.code = "CATALOG_TIMEOUT";
       }
+
+      if (response.status === 404) {
+        const errorData = await response.json().catch(() => null);
+
+        if (errorData?.error === "LEGO set not found") {
+          error.code = "SET_NOT_FOUND";
+        }
+      }
+
+      throw error;
+    }
+
+    const data = await response.json();
+
+    return {
+      setNumber: data.set_num,
+      name: data.name,
+      theme: data.theme_name,
+      year: data.year,
+      numParts: data.num_parts,
+      imageUrl: data.set_img_url,
+      source: "rebrickable",
+    };
+  } catch (error) {
+    if (timeoutSignal.aborted) {
+      const timeoutError = new Error("LEGO set information request timed out.");
+
+      timeoutError.code = "CATALOG_TIMEOUT";
+
+      throw timeoutError;
     }
 
     throw error;
   }
-
-  const data = await response.json();
-
-  return {
-    setNumber: data.set_num,
-    name: data.name,
-    theme: data.theme_name,
-    year: data.year,
-    numParts: data.num_parts,
-    imageUrl: data.set_img_url,
-    source: "rebrickable",
-  };
 }
 
 // ========================================
@@ -93,7 +114,9 @@ async function getSetDetails(setNumber) {
     console.error("Error retrieving LEGO set: ", error);
 
     detailsContainer.textContent =
-      "Unable to load LEGO set information. Please try again.";
+      error.code === "CATALOG_TIMEOUT"
+        ? "LEGO set information request timed out. Please try again."
+        : "Unable to load LEGO set information. Please try again.";
   }
 }
 
@@ -161,10 +184,16 @@ async function getLegacySetDetails(setNumber) {
       // Fall back to saved collection information
       setToDisplay = savedSet;
 
-      fallbackMessage =
-        error.code === "SET_NOT_FOUND"
-          ? "This set was not found in the Rebrickable catalog. Displaying saved collection information."
-          : "Catalog information is currently unavailable. Displaying saved collection information.";
+      if (error.code === "SET_NOT_FOUND") {
+        fallbackMessage =
+          "This set was not found in the Rebrickable catalog. Displaying saved collection information.";
+      } else if (error.code === "CATALOG_TIMEOUT") {
+        fallbackMessage =
+          "The catalog request timed out. Displaying saved collection information.";
+      } else {
+        fallbackMessage =
+          "Catalog information is currently unavailable. Displaying saved collection information.";
+      }
     }
 
     renderSetDetails(setToDisplay, fallbackMessage, savedSet);

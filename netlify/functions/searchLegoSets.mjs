@@ -1,3 +1,5 @@
+const API_TIMEOUT_MS = 10000;
+
 export default async function handler(request) {
   const url = new URL(request.url);
 
@@ -23,6 +25,9 @@ export default async function handler(request) {
   }
 
   console.log("Searching for: ", searchTerm);
+
+  // Create a timeout signal for the API request.
+  const signal = AbortSignal.timeout(API_TIMEOUT_MS);
 
   try {
     const apiKey = process.env.REBRICKABLE_API_KEY;
@@ -50,6 +55,7 @@ export default async function handler(request) {
       headers: {
         Authorization: `key ${apiKey}`,
       },
+      signal,
     });
 
     if (!response.ok) {
@@ -69,6 +75,20 @@ export default async function handler(request) {
       headers: { "Content-Type": "application/json" },
     });
   } catch (error) {
+    if (signal.aborted && signal.reason?.name === "TimeoutError") {
+      console.error("Rebrickable search request timed out.");
+
+      return new Response(
+        JSON.stringify({
+          error: "LEGO set search timed out. Please try again.",
+        }),
+        {
+          status: 504,
+          headers: { "Content-Type": "application/json" },
+        },
+      );
+    }
+
     console.error("Rebrickable search failed: ", error);
 
     return new Response(
