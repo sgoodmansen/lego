@@ -16,11 +16,26 @@ const searchForm = document.querySelector("#search-form");
 const clearButton = document.getElementById("clear-btn");
 
 // ========================================
+// Search configuration
+// ========================================
+const PAGE_SIZE = 18;
+
+// ========================================
 // Search state
 // ========================================
 let currentController = null;
 let currentPage = 1;
 let currentSearchTerm = "";
+
+// Display accessible search status messages
+function updateSearchStatus(message) {
+  const statusMessage = document.createElement("p");
+
+  statusMessage.textContent = message;
+  statusMessage.classList.add("search-status");
+
+  loadingStatus.replaceChildren(statusMessage);
+}
 
 // Search form event listeners
 searchForm.addEventListener("submit", function (event) {
@@ -48,10 +63,12 @@ clearButton.addEventListener("click", () => {
   currentSearchTerm = "";
   currentPage = 1;
 
-  // Remove results, pagination, and loading message
+  // Remove results and pagination
   legoContainer.replaceChildren();
   paginationContainer.replaceChildren();
-  loadingStatus.replaceChildren();
+
+  // Announce that the search results have been cleared
+  updateSearchStatus("Search results cleared.");
 
   // Remove the loading state
   legoContainer.classList.remove("is-loading");
@@ -130,7 +147,22 @@ async function loadLegoSets(
 
     displayApiSets(apiSets);
     displayPagination(data.count, focusButton);
-    loadingStatus.replaceChildren();
+
+    // Announce search results
+    const totalResults = data.count;
+    const totalPages = Math.ceil(totalResults / PAGE_SIZE);
+
+    if (totalResults === 0) {
+      updateSearchStatus("No LEGO sets found.");
+    } else if (totalResults === 1) {
+      updateSearchStatus("1 LEGO set found.");
+    } else if (totalPages > 1) {
+      updateSearchStatus(
+        `${totalResults.toLocaleString()} LEGO sets found. Showing page ${currentPage} of ${totalPages}.`,
+      );
+    } else {
+      updateSearchStatus(`${totalResults.toLocaleString()} LEGO sets found.`);
+    }
 
     if (focusFirstResult && apiSets.length > 0) {
       const firstResultLink = legoContainer.querySelector(".set-card a");
@@ -383,8 +415,7 @@ function displayApiSets(sets) {
 
 // Pagination controls and focus management
 function displayPagination(totalResults, focusButton = null) {
-  const pageSize = 18;
-  const totalPages = Math.ceil(totalResults / pageSize);
+  const totalPages = Math.ceil(totalResults / PAGE_SIZE);
 
   paginationContainer.replaceChildren();
 
